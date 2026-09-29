@@ -11,6 +11,7 @@ from datetime import datetime, timezone
 from aiogram import Bot, Dispatcher, F, Router
 from aiogram.client.default import DefaultBotProperties
 from aiogram.enums import ParseMode
+from aiogram.exceptions import TelegramUnauthorizedError
 from aiogram.filters import Command, CommandStart
 from aiogram.types import (
     CallbackQuery,
@@ -209,6 +210,17 @@ async def main() -> None:
         raise SystemExit("Заполните ADMIN_CHAT_IDS в файле .env (ваш Telegram ID, узнать у @userinfobot)")
 
     bot = Bot(settings.bot_token, default=DefaultBotProperties(parse_mode=ParseMode.HTML))
+    try:
+        me = await bot.get_me()
+    except TelegramUnauthorizedError:
+        await bot.session.close()
+        raise SystemExit(
+            "Telegram не принял TELEGRAM_BOT_TOKEN. Возьмите актуальный токен у @BotFather, "
+            "вставьте его в .env, сохраните файл и запустите бота заново."
+        )
+    if me.id in settings.admin_ids:
+        log.warning("В ADMIN_CHAT_IDS указан ID самого бота (%s) — нужен ваш личный ID из @userinfobot", me.id)
+    log.info("Подключён бот @%s", me.username)
     dp = Dispatcher()
     dp.include_router(router)
 
