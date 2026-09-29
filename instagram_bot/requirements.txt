@@ -1,0 +1,10 @@
+# Python 3.11+
+aiogram>=3.31,<4
+instaloader>=4.15,<5
+APScheduler>=3.11,<4
+pandas>=2.2
+openpyxl>=3.1
+anthropic>=1.9,<2
+pydantic>=2.7
+python-dotenv>=1.0
+requests>=2.32
