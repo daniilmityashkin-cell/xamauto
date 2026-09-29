@@ -150,7 +150,7 @@ async def on_comments_pick(callback: CallbackQuery) -> None:
 @router.message(F.text == BTN_PLAN)
 @router.message(Command("plan"))
 async def on_plan(message: Message) -> None:
-    note = await message.answer("✍️ Придумываю идеи на основе трендов и болей аудитории…")
+    note = await message.answer("✍️ Пишу сценарии на основе трендов, болей аудитории и ваших оценок… (до минуты)")
     try:
         ideas = await cg.generate_ideas()
     finally:
@@ -158,8 +158,29 @@ async def on_plan(message: Message) -> None:
     if not (ip.load_cached(ip.TRENDS_FILE) or ip.load_cached(ip.PAINS_FILE)):
         await message.answer("ℹ️ Трендов и комментариев ещё нет — идеи общие. "
                              "Нажмите «Собрать тренды» и «Спарсить комментарии» для точных идей.")
-    for text in cg.format_ideas(ideas):
-        await message.answer(text)
+    await send_ideas(message.bot, message.chat.id, ideas, "💡 Сценарии Reels")
+
+
+async def send_ideas(bot: Bot, chat_id: int, ideas: list, title: str) -> None:
+    """Отправляет сценарии по одному, под каждым — кнопки оценки."""
+    await bot.send_message(chat_id, cg.header(title))
+    for i, (idea, idea_id) in enumerate(zip(ideas, cg.remember_ideas(ideas)), 1):
+        kb = InlineKeyboardMarkup(inline_keyboard=[[
+            InlineKeyboardButton(text="👍 Снимаем", callback_data=f"fb:up:{idea_id}"),
+            InlineKeyboardButton(text="👎 Мимо", callback_data=f"fb:down:{idea_id}"),
+        ]])
+        await bot.send_message(chat_id, cg.format_idea(i, idea), reply_markup=kb)
+
+
+@router.callback_query(F.data.startswith("fb:"))
+async def on_feedback(callback: CallbackQuery) -> None:
+    _, vote, idea_id = callback.data.split(":", 2)
+    if cg.save_feedback(idea_id, vote):
+        await callback.answer("Запомнил 👍 — буду писать в этом духе" if vote == "up"
+                              else "Запомнил 👎 — так больше не пишу")
+        await callback.message.edit_reply_markup(reply_markup=None)
+    else:
+        await callback.answer("Этот сценарий уже устарел", show_alert=True)
 
 
 @router.message(F.text == BTN_ANALYTICS)
@@ -197,8 +218,7 @@ async def send_daily_ideas(bot: Bot) -> None:
     ideas = await cg.generate_ideas()
     for chat_id in settings.admin_ids:
         try:
-            for text in cg.format_ideas(ideas, title="☀️ Идеи на сегодня"):
-                await bot.send_message(chat_id, text)
+            await send_ideas(bot, chat_id, ideas, "☀️ Сценарии на сегодня")
         except Exception:
             log.exception("Не удалось отправить идеи в чат %s", chat_id)
 

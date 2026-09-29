@@ -27,7 +27,7 @@ def _get_client() -> anthropic.AsyncAnthropic:
     return _client
 
 
-async def ask_structured(system: str, prompt: str, schema: type[T]) -> T | None:
+async def ask_structured(system: str, prompt: str, schema: type[T], effort: str = "medium") -> T | None:
     """Отправляет запрос и возвращает ответ, провалидированный по схеме `schema`."""
     if not settings.llm_enabled:
         return None
@@ -38,7 +38,7 @@ async def ask_structured(system: str, prompt: str, schema: type[T]) -> T | None:
             system=system,
             messages=[{"role": "user", "content": prompt}],
             output_format=schema,
-            output_config={"effort": "medium"},
+            output_config={"effort": effort},
             # Если модель откажется отвечать, API сам повторит запрос на запасной модели
             betas=["server-side-fallback-2026-07-01"],
             fallbacks="default",
