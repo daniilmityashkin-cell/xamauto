@@ -317,85 +317,21 @@
 
       <div class="calc__grid">
         <fieldset class="calc__step calc__zones">
-          <legend class="mono"><span>B</span> ЗОНЫ · НАЖМИ НА СХЕМУ</legend>
-          <svg class="topview" viewBox="0 0 560 840" aria-hidden="true">
-            <defs>
-              <linearGradient id="tv-paint" x1="0" y1="0" x2="1" y2="0">
-                <stop offset="0" stop-color="#050607"/><stop offset=".12" stop-color="#1d1f23"/><stop offset=".3" stop-color="#3b3e44"/>
-                <stop offset=".5" stop-color="#55585e"/><stop offset=".7" stop-color="#3b3e44"/><stop offset=".88" stop-color="#1d1f23"/><stop offset="1" stop-color="#050607"/>
-              </linearGradient>
-              <linearGradient id="tv-sheen" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0" stop-color="#fff" stop-opacity=".22"/><stop offset=".18" stop-color="#fff" stop-opacity="0"/>
-                <stop offset=".55" stop-color="#fff" stop-opacity="0"/><stop offset=".62" stop-color="#fff" stop-opacity=".1"/><stop offset=".7" stop-color="#fff" stop-opacity="0"/>
-                <stop offset=".92" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".45"/>
-              </linearGradient>
-              <linearGradient id="tv-roof" x1="0" y1="0" x2="1" y2="0">
-                <stop offset="0" stop-color="#121316"/><stop offset=".5" stop-color="#3e4147"/><stop offset="1" stop-color="#121316"/>
-              </linearGradient>
-              <linearGradient id="tv-glass" x1="0" y1="0" x2="1" y2="1">
-                <stop offset="0" stop-color="#2a2d33"/><stop offset=".45" stop-color="#0b0c0e"/><stop offset="1" stop-color="#16181b"/>
-              </linearGradient>
-              <linearGradient id="tv-sel" x1="0" y1="0" x2="1" y2="1">
-                <stop offset="0" stop-color="#ffffff"/><stop offset=".55" stop-color="#d9dadb"/><stop offset="1" stop-color="#9c9ea2"/>
-              </linearGradient>
-              <linearGradient id="tv-sel-dark" x1="0" y1="0" x2="1" y2="1">
-                <stop offset="0" stop-color="#8d9095"/><stop offset=".55" stop-color="#4a4d52"/><stop offset="1" stop-color="#2a2c30"/>
-              </linearGradient>
-              <linearGradient id="tv-refl" x1="0" y1="0" x2="1" y2="0">
-                <stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".22"/><stop offset="1" stop-color="#fff" stop-opacity="0"/>
-              </linearGradient>
-              <filter id="tv-shadow" x="-20%" y="-10%" width="140%" height="120%"><feGaussianBlur stdDeviation="16"/></filter>
-            </defs>
-            <g transform="translate(80 14)">
-              <!-- тень на полу -->
-              <path d="M200 26 C300 26 344 50 350 120 L356 620 C358 720 350 790 200 800 C50 790 42 720 44 620 L50 120 C56 50 100 26 200 26Z" fill="#0e0f11" opacity=".38" filter="url(#tv-shadow)" transform="translate(0 14)"/>
-              <!-- колёса -->
-              <g fill="#08090a"><rect x="34" y="128" width="26" height="104" rx="10"/><rect x="340" y="128" width="26" height="104" rx="10"/><rect x="34" y="570" width="26" height="110" rx="10"/><rect x="340" y="570" width="26" height="110" rx="10"/></g>
-              <!-- кузов -->
-              <path id="tv-body" d="M200 20 C292 20 332 42 340 112 L348 222 C352 262 344 300 342 340 L344 600 C346 682 344 742 330 772 C316 800 272 808 200 808 C128 808 84 800 70 772 C56 742 54 682 56 600 L58 340 C56 300 48 262 52 222 L60 112 C68 42 108 20 200 20Z" fill="url(#tv-paint)"/>
-              <path d="M200 20 C292 20 332 42 340 112 L348 222 C352 262 344 300 342 340 L344 600 C346 682 344 742 330 772 C316 800 272 808 200 808 C128 808 84 800 70 772 C56 742 54 682 56 600 L58 340 C56 300 48 262 52 222 L60 112 C68 42 108 20 200 20Z" fill="url(#tv-sheen)" stroke="#000" stroke-opacity=".6" stroke-width="1.5"/>
-              <!-- линии капота и багажника -->
-              <g fill="none" stroke="#fff" stroke-opacity=".12" stroke-width="2">
-                <path d="M146 40 C140 120 142 190 150 248"/><path d="M254 40 C260 120 258 190 250 248"/>
-                <path d="M96 236 Q200 222 304 236"/><path d="M112 676 Q200 690 288 676"/>
-              </g>
-              <path d="M180 30 L176 240 L224 240 L220 30Z" fill="url(#tv-refl)" opacity=".7"/>
-              <!-- крыша -->
-              <path d="M128 358 Q200 346 272 358 L274 562 Q200 574 126 562Z" fill="url(#tv-roof)"/>
-              <path d="M150 362 L148 558 M250 362 L252 558" stroke="#000" stroke-opacity=".35" stroke-width="2"/>
-              <!-- зеркала -->
-              <g><path d="M60 282 Q26 274 16 292 Q20 310 58 306Z" fill="#26282c" stroke="#000" stroke-opacity=".6"/><path d="M340 282 Q374 274 384 292 Q380 310 342 306Z" fill="#26282c" stroke="#000" stroke-opacity=".6"/></g>
-              <!-- стоп-сигнал -->
-              <path d="M92 778 Q200 796 308 778 L304 786 Q200 804 96 786Z" fill="#e8e8e6" opacity=".55"/>
-
-              <!-- ЗОНЫ -->
-              <g class="zone" data-zone="lights">
-                <path d="M78 74 Q104 44 158 36 L160 56 Q114 64 88 94Z"/><path d="M322 74 Q296 44 242 36 L240 56 Q286 64 312 94Z"/>
-              </g>
-              <g class="zone" data-zone="windshield">
-                <path d="M108 262 Q200 234 292 262 L270 352 Q200 340 130 352Z"/>
-              </g>
-              <g class="zone" data-zone="front">
-                <path d="M102 268 L124 356 L122 452 L94 452 Q90 360 102 268Z"/><path d="M298 268 L276 356 L278 452 L306 452 Q310 360 298 268Z"/>
-              </g>
-              <g class="zone" data-zone="rear">
-                <path d="M94 460 L122 460 L124 562 L106 632 Q92 560 94 460Z"/><path d="M306 460 L278 460 L276 562 L294 632 Q308 560 306 460Z"/>
-                <path d="M126 570 Q200 582 274 570 L292 642 Q200 660 108 642Z"/>
-              </g>
-              <!-- блики на стёклах -->
-              <g pointer-events="none" fill="#fff">
-                <path d="M150 256 L176 248 L148 348 L130 350Z" opacity=".14"/><path d="M190 246 L204 245 L186 344 L174 345Z" opacity=".08"/>
-                <path d="M150 576 L164 578 L150 650 L136 648Z" opacity=".1"/>
-              </g>
-            </g>
-            <!-- выноски -->
-            <g class="tags" font-family="JetBrains Mono, monospace" font-size="20">
-              <g class="tag" data-zone="lights"><path d="M392 66 L430 66 L468 26"/><circle cx="392" cy="66" r="6"/><rect x="468" y="6" width="88" height="40" rx="20"/><text x="512" y="33" text-anchor="middle">ФАРЫ</text></g>
-              <g class="tag" data-zone="windshield"><path d="M240 300 L186 300 L131 242"/><circle cx="240" cy="300" r="6"/><rect x="4" y="222" width="127" height="40" rx="20"/><text x="68" y="249" text-anchor="middle">ЛОБОВОЕ</text></g>
-              <g class="tag" data-zone="front"><path d="M372 400 L394 400 L416 350"/><circle cx="372" cy="400" r="6"/><rect x="416" y="330" width="140" height="40" rx="20"/><text x="486" y="357" text-anchor="middle">ПЕРЕДНИЕ</text></g>
-              <g class="tag" data-zone="rear"><path d="M240 610 L179 610 L118 670"/><circle cx="240" cy="610" r="6"/><rect x="4" y="650" width="114" height="40" rx="20"/><text x="61" y="677" text-anchor="middle">ЗАДНИЕ</text></g>
+          <legend class="mono"><span>B</span> ЗОНЫ · НАЖМИ НА СТЕКЛО</legend>
+          <svg class="topview" viewBox="0 0 980 1120" aria-hidden="true">
+            <image href="/assets/img/topview-car.webp" x="170" y="0" width="640" height="1120"/>
+            <g class="zone" data-zone="windshield"><path d="M339 254 L335 273 L383 272 L384 277 L333 281 L329 289 L326 290 L305 311 L297 322 L282 350 L273 372 L310 529 L323 611 L336 606 L337 592 L339 589 L366 576 L394 567 L421 561 L476 555 L501 555 L536 558 L561 562 L599 572 L636 588 L639 591 L640 606 L653 611 L670 512 L705 367 L704 354 L694 319 L688 305 L674 285 L662 273 L640 257 L600 236 L567 224 L516 214 L472 213 L425 220 L379 234 L362 241Z"/></g>
+            <g class="zone" data-zone="front"><path d="M261 439 L259 481 L259 654 L261 747 L263 751 L304 733 L305 659 L302 625 L293 570 L280 510Z"/><path d="M716 437 L695 516 L683 572 L675 621 L671 668 L672 733 L715 751 L718 596Z"/></g>
+            <g class="zone" data-zone="rear"><path d="M673 747 L675 781 L682 822 L694 865 L712 912 L716 765Z"/><path d="M304 747 L260 765 L263 889 L265 912 L275 887 L293 828 L301 784Z"/><path d="M331 743 L331 795 L328 871 L316 1001 L330 1008 L353 1016 L400 1026 L447 1031 L505 1032 L561 1028 L603 1021 L641 1010 L661 1000 L655 953 L648 864 L645 773 L646 743 L604 739 L531 736 L412 737Z"/></g>
+            <g class="zone" data-zone="lights"><path d="M262 92 Q310 50 384 40 L388 74 Q320 84 274 124Z"/><path d="M718 92 Q670 50 596 40 L592 74 Q660 84 706 124Z"/></g>
+            <g class="tags">
+              <g class="tag" data-zone="lights"><path d="M650 70 L745 70 L840 35"/><circle cx="650" cy="70" r="8"/><rect x="840" y="6" width="136" height="58" rx="29"/><text x="908" y="45" text-anchor="middle">ФАРЫ</text></g>
+              <g class="tag" data-zone="windshield"><path d="M451 343 L327 343 L203 262"/><circle cx="451" cy="343" r="8"/><rect x="4" y="233" width="199" height="58" rx="29"/><text x="103" y="272" text-anchor="middle">ЛОБОВОЕ</text></g>
+              <g class="tag" data-zone="front"><path d="M730 590 L743 590 L756 509"/><circle cx="730" cy="590" r="8"/><rect x="756" y="480" width="220" height="58" rx="29"/><text x="866" y="519" text-anchor="middle">ПЕРЕДНИЕ</text></g>
+              <g class="tag" data-zone="rear"><path d="M428 877 L305 877 L182 976"/><circle cx="428" cy="877" r="8"/><rect x="4" y="947" width="178" height="58" rx="29"/><text x="93" y="986" text-anchor="middle">ЗАДНИЕ</text></g>
             </g>
           </svg>
+          <p class="tv-credit mono">3D: <a href="https://github.com/KhronosGroup/glTF-Sample-Assets/tree/main/Models/CarConcept" target="_blank" rel="noopener">Car Concept, Eric Chadwick / DGG, CC BY 4.0</a></p>
           <div class="zlist">
             <label class="zrow"><input type="checkbox" name="zone" value="front" checked><span class="zrow__name">Передние боковые</span><span class="zrow__price mono">от 4 000 ₽</span></label>
             <label class="zrow"><input type="checkbox" name="zone" value="rear" checked><span class="zrow__name">Задняя полусфера <small>задние боковые + заднее</small></span><span class="zrow__price mono">от 5 000 ₽</span></label>

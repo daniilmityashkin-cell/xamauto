@@ -491,3 +491,17 @@ h1,h2,h3,p{margin:0}
 .hero__bg img{opacity:.62;mix-blend-mode:screen}
 @media (max-width:700px){.hero__bg img{opacity:.5}}
 .faq__head .h2{font-size:clamp(32px,3.6vw,52px)}
+/* ===== машина сверху: 3D-рендер, зоны точно по стёклам ===== */
+.topview .zone path{fill:#fff;fill-opacity:0;stroke:#fff;stroke-opacity:0;stroke-width:3;stroke-linejoin:round;transition:fill-opacity .25s,stroke-opacity .25s,filter .25s}
+.topview .zone[data-zone=lights] path{fill:#fff;fill-opacity:0}
+.topview .zone:hover path{stroke-opacity:.7;fill-opacity:.12}
+.topview .zone.is-on path{fill:#fff;fill-opacity:.42;stroke-opacity:1}
+.topview .zone.is-on.is-dark path{fill:#000;fill-opacity:.55;stroke-opacity:1}
+.topview .zone.is-hl path{stroke-opacity:1;fill-opacity:.25;filter:drop-shadow(0 0 10px rgba(255,255,255,.95))}
+.topview .zone.is-on.is-hl path{fill-opacity:.55}
+.topview .tag text{font-size:32px}
+.topview .tag path{stroke-width:2}
+@media (min-width:701px){.calc__zones{grid-template-columns:minmax(280px,1.4fr) minmax(0,1fr)}}
+.tv-credit{grid-column:1;margin-top:-6px;font-size:9px;letter-spacing:.06em;color:var(--dim);text-align:center}
+.tv-credit a{text-decoration:underline;text-underline-offset:2px}
+@media (max-width:700px){.tv-credit{grid-column:auto}}
