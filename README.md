@@ -4,6 +4,27 @@
 
 🌐 Лендинг: https://xamauto.pages.dev/ · 📸 Instagram: [@xam_auto_ufa](https://instagram.com/xam_auto_ufa)
 
+## Сайт (`site/`)
+
+Статический сайт без сборки: весь текст (бегущая строка, подписи работ, FAQ, цены) лежит прямо в HTML, поэтому Яндекс видит его без JavaScript. Есть разметка schema.org: `AutoRepair` (адрес, часы работы, услуги с ценами) и `FAQPage`.
+
+```
+site/
+  index.html            — вся страница
+  privacy.html          — что отправляет форма
+  robots.txt, sitemap.xml, _headers (заголовки безопасности и кэш для Cloudflare Pages)
+  assets/site.css       — стиль: графит + зерно, один акцент (янтарь), Unbounded / Manrope / JetBrains Mono
+  assets/site.js        — визуализатор тонировки, калькулятор, форма записи, анимации
+  assets/booking.js     — отправка заявки в Cloudflare Worker (без изменений)
+  assets/xam-protection.js — интерактив «Защита зон риска»
+```
+
+Деплой на Cloudflare Pages: в настройках проекта укажите `site` как каталог сборки, команда сборки не нужна.
+
+- **Визуализатор**: фото и полигоны стёкол задаются в `SCENE` в начале блока визуализатора в `site.js`. Затемнение считается по пикселям, блики сохраняются.
+- **Калькулятор**: цены в `PRICES`, наценки по классу авто в `CLASS_K` (сейчас 1 — заполните, если наценка есть).
+- **Фото в визуализаторе**: Porsche 911 Targa, автор Dllu, [CC BY-SA 4.0](https://commons.wikimedia.org/wiki/File:Porsche_911_Targa_pink_dllu.jpg). Подпись с автором обязательна, она есть на картинке.
+
 ## Структура
 
 ```
