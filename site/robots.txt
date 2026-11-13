@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://xamauto.pages.dev/sitemap.xml

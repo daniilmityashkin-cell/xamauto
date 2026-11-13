@@ -1,0 +1,738 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Тонировка в Уфе — ХАМ AUTO · атермальная плёнка, фары, кожа</title>
+<meta name="description" content="Тонировка автомобиля в Уфе от 2 500 ₽: обычная и атермальная плёнка, защитная оклейка кузова и фар, реставрация кожи. Примерь тонировку на 3D-модели. ул. Менделеева 137к1, ежедневно 8:00–23:00.">
+<link rel="canonical" href="https://xamauto.pages.dev/">
+<meta name="theme-color" content="#0E0F11">
+<meta name="format-detection" content="telephone=no">
+
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ru_RU">
+<meta property="og:site_name" content="ХАМ AUTO">
+<meta property="og:title" content="Тонировка в Уфе — ХАМ AUTO">
+<meta property="og:description" content="Примерь тонировку на 3D-модели и посчитай стоимость за минуту. Тонировка, плёнка на фары и кузов — Уфа.">
+<meta property="og:url" content="https://xamauto.pages.dev/">
+<meta property="og:image" content="https://xamauto.pages.dev/assets/img/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+
+<link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/assets/img/favicon.png" type="image/png" sizes="512x512">
+<link rel="apple-touch-icon" href="/assets/img/favicon.png">
+
+<link rel="preload" href="/assets/fonts/unbounded-cyr.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/manrope-cyr.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" as="image" href="/assets/img/hero-900.webp" imagesrcset="/assets/img/hero-900.webp 900w, /assets/img/hero-1600.webp 1600w" imagesizes="100vw" fetchpriority="high">
+<link rel="stylesheet" href="/assets/site.css">
+<link rel="modulepreload" href="/assets/vendor/three/three.module.min.js">
+<link rel="modulepreload" href="/assets/car-scene.js">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "AutoRepair",
+  "@id": "https://xamauto.pages.dev/#studio",
+  "name": "ХАМ AUTO",
+  "alternateName": ["XAM UFA AUTO", "Хам Авто"],
+  "description": "Студия тонировки в Уфе: обычная и атермальная тонировка стёкол, защитная плёнка на фары и кузов, реставрация кожи салона.",
+  "url": "https://xamauto.pages.dev/",
+  "logo": "https://xamauto.pages.dev/assets/img/favicon.png",
+  "image": "https://xamauto.pages.dev/assets/img/og-image.png",
+  "telephone": "+7-987-242-65-15",
+  "priceRange": "от 1 000 ₽",
+  "currenciesAccepted": "RUB",
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "ул. Менделеева, 137к1, паркинг «Иремель», 2 этаж",
+    "addressLocality": "Уфа",
+    "addressRegion": "Республика Башкортостан",
+    "addressCountry": "RU"
+  },
+  "areaServed": { "@type": "City", "name": "Уфа" },
+  "openingHoursSpecification": [{
+    "@type": "OpeningHoursSpecification",
+    "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"],
+    "opens": "08:00",
+    "closes": "23:00"
+  }],
+  "hasMap": "https://2gis.ru/ufa/geo/70000001110885639",
+  "sameAs": [
+    "https://2gis.ru/ufa/geo/70000001110885639",
+    "https://vk.ru/hamauto",
+    "https://t.me/xamautoufa",
+    "https://instagram.com/xam_auto_ufa"
+  ],
+  "hasOfferCatalog": {
+    "@type": "OfferCatalog",
+    "name": "Услуги студии",
+    "itemListElement": [
+      { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Тонировка: полный круг" }, "priceSpecification": { "@type": "PriceSpecification", "minPrice": 9000, "priceCurrency": "RUB" } },
+      { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Тонировка передней полусферы" }, "priceSpecification": { "@type": "PriceSpecification", "minPrice": 4000, "priceCurrency": "RUB" } },
+      { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Тонировка задней полусферы" }, "priceSpecification": { "@type": "PriceSpecification", "minPrice": 5000, "priceCurrency": "RUB" } },
+      { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Тонировка отдельного бокового стекла" }, "priceSpecification": { "@type": "PriceSpecification", "minPrice": 2500, "priceCurrency": "RUB" } },
+      { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Защитная плёнка на фары" }, "priceSpecification": { "@type": "PriceSpecification", "minPrice": 5000, "priceCurrency": "RUB" } },
+      { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Защитная оклейка всех зон риска" }, "price": 40000, "priceCurrency": "RUB" },
+      { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Снятие тонировочной плёнки" }, "priceSpecification": { "@type": "PriceSpecification", "minPrice": 1000, "priceCurrency": "RUB" } },
+      { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Реставрация кожи салона" } }
+    ]
+  }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    { "@type": "Question", "name": "Чем атермальная плёнка отличается от обычной?", "acceptedAnswer": { "@type": "Answer", "text": "Обычная тонировка затемняет стекло. Атермальная почти прозрачная, но задерживает часть тепла от солнца, поэтому салон меньше нагревается. У нас обычная и атермальная тонировка стоят по одному прайсу: Суприм, LLumar и NDFOS — обычные, UltraVision и Спектрол — атермальные." } },
+    { "@type": "Question", "name": "Сколько времени занимает тонировка?", "acceptedAnswer": { "@type": "Answer", "text": "Ориентировочно: задняя полусфера — 1–2 часа, полный круг — около 3 часов, комплексная защитная оклейка — 1–2 дня. Это предварительные сроки: уточним их при записи по модели автомобиля и составу работ." } },
+    { "@type": "Question", "name": "Когда можно опускать стёкла после тонировки?", "acceptedAnswer": { "@type": "Answer", "text": "Через три дня. Плёнке нужно просохнуть, иначе край может сдвинуться." } },
+    { "@type": "Question", "name": "Какая гарантия на тонировку?", "acceptedAnswer": { "@type": "Answer", "text": "Гарантия 1 год на установку. Если отошёл край или появился пузырь — приезжай, переклеим." } },
+    { "@type": "Question", "name": "Снимаете старую тонировку?", "acceptedAnswer": { "@type": "Answer", "text": "Да. Снятие плёнки со всех стёкол автомобиля — от 1 000 ₽. Стоимость зависит от состояния плёнки и сложности снятия; уточним после осмотра." } }
+  ]
+}
+</script>
+<script src="/assets/booking.js" defer></script>
+<script src="/assets/bg.js" defer></script>
+<script src="/assets/site.js" defer></script>
+<script src="/assets/story.js" type="module"></script>
+<script src="/assets/viz3d.js" type="module"></script>
+<script src="/assets/protection3d.js" type="module"></script>
+</head>
+<body>
+<a class="skip" href="#main">К содержанию</a>
+
+<header class="nav" id="nav">
+  <div class="nav__in">
+    <a class="nav__logo" href="#top" aria-label="ХАМ AUTO — наверх"><img src="/assets/img/logo.webp" alt="ХАМ UFA AUTO" width="92" height="40"></a>
+    <nav class="nav__links" aria-label="Разделы">
+      <a href="#tint">Примерка</a>
+      <a href="#calc">Расчёт</a>
+      <a href="#services">Услуги</a>
+      <a href="#works">Работы</a>
+      <a href="#faq">Вопросы</a>
+      <a href="#booking">Контакты</a>
+    </nav>
+    <a class="nav__phone mono" href="tel:+79872426515">+7 987 242-65-15</a>
+    <a class="btn btn--accent btn--sm" href="#booking" data-magnetic>Записаться</a>
+    <button class="nav__burger" type="button" aria-expanded="false" aria-controls="menu" aria-label="Меню"><span></span><span></span></button>
+  </div>
+  <nav class="menu" id="menu" aria-label="Меню" hidden>
+    <a href="#tint">Примерка тонировки</a>
+    <a href="#calc">Калькулятор</a>
+    <a href="#services">Услуги</a>
+    <a href="#prices">Цены</a>
+    <a href="#works">Работы</a>
+    <a href="#reviews">Отзывы</a>
+    <a href="#faq">Вопросы</a>
+    <a href="#booking">Контакты</a>
+    <a class="menu__phone" href="tel:+79872426515">+7 987 242-65-15</a>
+  </nav>
+</header>
+
+<main id="main">
+
+<section class="hero" id="top">
+  <picture class="hero__bg">
+    <source media="(max-width: 700px)" srcset="/assets/img/hero-900.webp">
+    <img src="/assets/img/hero-1600.webp" alt="Затонированный кроссовер в боксе студии ХАМ AUTO" width="1600" height="1200" fetchpriority="high">
+  </picture>
+  <div class="hero__shade" aria-hidden="true"></div>
+  <div class="wrap hero__in">
+    <p class="tag mono"><span class="dot" aria-hidden="true"></span>ТОНИРОВКА · ФАРЫ · КОЖА — УФА</p>
+    <h1 class="h1 reveal-lines">
+      <span class="ln"><span>Тонировка</span></span>
+      <span class="ln"><span>стильно</span></span>
+      <span class="ln"><span>и&nbsp;честно</span></span>
+    </h1>
+    <p class="hero__lead">Клеим чисто, без пузырей и пыли. Подберём плёнку под твою машину и задачу — и покажем результат заранее.</p>
+    <div class="hero__cta">
+      <a class="btn btn--accent" href="#booking" data-magnetic>Записаться на тонировку <span aria-hidden="true">→</span></a>
+      <a class="btn btn--ghost" href="#tint">Примерить плёнку</a>
+    </div>
+    <dl class="stats">
+      <div class="stat glare">
+        <dt class="mono">ПЛЁНКИ / VLT</dt>
+        <dd><b class="num"><span data-count="5">5</span>–<span data-count="75">75</span>%</b><small>от «глухой» до атермальной</small></dd>
+      </div>
+      <div class="stat glare">
+        <dt class="mono">ГАРАНТИЯ</dt>
+        <dd><b class="num"><span data-count="1">1</span> год</b><small>на установку</small></dd>
+      </div>
+      <div class="stat glare">
+        <dt class="mono">2ГИС · 10 ОЦЕНОК</dt>
+        <dd><b class="num"><span data-count="5" data-decimals="1">5,0</span></b><small>средняя оценка</small></dd>
+      </div>
+    </dl>
+  </div>
+  <p class="hero__spec mono" aria-hidden="true">N 54°43′ · УФА · МЕНДЕЛЕЕВА 137К1 · БОКС 2 ЭТ.</p>
+</section>
+
+<div class="marquee" aria-label="Направления студии">
+  <div class="marquee__track">
+    <ul class="marquee__list">
+      <li>Тонировка</li><li>Атермальные плёнки</li><li>Плёнка на фары</li><li>Защита зон риска</li><li>Реставрация кожи</li><li>Снятие старой плёнки</li>
+    </ul>
+    <ul class="marquee__list" aria-hidden="true">
+      <li>Тонировка</li><li>Атермальные плёнки</li><li>Плёнка на фары</li><li>Защита зон риска</li><li>Реставрация кожи</li><li>Снятие старой плёнки</li>
+    </ul>
+  </div>
+</div>
+
+<!-- ============ 3D-ИСТОРИЯ ============ -->
+<section class="story" id="story" aria-label="Что и как тонируем: по зонам">
+  <div class="story__sticky">
+    <canvas class="story__canvas" aria-hidden="true"></canvas>
+    <div class="story__poster" aria-hidden="true"><span class="mono">ЗАГРУЖАЕМ 3D…</span></div>
+    <div class="story__shade" aria-hidden="true"></div>
+    <div class="story__hud mono" aria-hidden="true">
+      <span><b data-hud-n>00</b> / 05</span>
+      <i><em data-hud-bar></em></i>
+      <span>ЛИСТАЙ ↓</span>
+    </div>
+    <p class="story__credit mono">3D: <a href="https://sketchfab.com/3d-models/toyota-camry-2020-236a5a6e2fa6420fbdf641f4800cd544" target="_blank" rel="noopener">Toyota Camry 2020, ItsDiyor, CC BY 4.0</a></p>
+  </div>
+  <div class="story__steps">
+    <article class="chapter is-active">
+      <div class="chapter__card">
+        <p class="eyebrow mono">[ 00 / ЗОНЫ ]</p>
+        <h2 class="chapter__title">У каждого стекла свои правила</h2>
+        <p>Листай — покажем, что и как тонируем и где проходит граница закона.</p>
+        <p class="spec mono">4 ЗОНЫ · 5 БРЕНДОВ ПЛЁНОК · ГАРАНТИЯ 1 ГОД</p>
+      </div>
+    </article>
+    <article class="chapter chapter--r">
+      <div class="chapter__card">
+        <p class="eyebrow mono">[ 01 / ПЕРЕДНИЕ БОКОВЫЕ ]</p>
+        <h2 class="chapter__title">Свет без жары</h2>
+        <p>Светлая атермальная плёнка на передних стёклах: салон меньше нагревается, солнце не слепит, а обзор остаётся чистым.</p>
+        <p class="spec mono">АТЕРМАЛЬНАЯ · ULTRAVISION · СПЕКТРОЛ · ОТ 4 000 ₽</p>
+      </div>
+    </article>
+    <article class="chapter">
+      <div class="chapter__card">
+        <p class="eyebrow mono">[ 02 / ЗАДНЯЯ ПОЛУСФЕРА ]</p>
+        <h2 class="chapter__title">Приватность до 5%</h2>
+        <p>Задние двери и заднее стекло — от лёгкого затемнения до «глухой» плёнки. Днём салон не видно снаружи, а пассажирам комфортно.</p>
+        <p class="spec mono">VLT 5–35% · СУПРИМ · LLUMAR · NDFOS · ОТ 5 000 ₽</p>
+      </div>
+    </article>
+    <article class="chapter chapter--r">
+      <div class="chapter__card">
+        <p class="eyebrow mono">[ 03 / ЛОБОВОЕ ]</p>
+        <h2 class="chapter__title">Лобовое без бликов</h2>
+        <p>Прозрачная атермальная плёнка или тёмная полоса по верхнему краю — меньше жары и слепящего солнца, обзор не страдает.</p>
+        <p class="spec mono">АТЕРМАЛЬНАЯ · ПОЛОСА ПО ВЕРХУ · ПО ЗАПРОСУ</p>
+      </div>
+    </article>
+    <article class="chapter">
+      <div class="chapter__card">
+        <p class="eyebrow mono">[ 04 / ФАРЫ ]</p>
+        <h2 class="chapter__title">Броня для оптики</h2>
+        <p>Прозрачная защитная плёнка бережёт фары от сколов песком и помутнения. Хочешь — затонируем.</p>
+        <p class="spec mono">ГЛИСС ПРО · СПЕКТРОЛ · ОТ 5 000 ₽</p>
+      </div>
+    </article>
+    <article class="chapter chapter--r">
+      <div class="chapter__card">
+        <p class="eyebrow mono">[ 05 / ПОЛНЫЙ КРУГ ]</p>
+        <h2 class="chapter__title">Полный круг — от 9 000 ₽</h2>
+        <p>Подберём процент под каждую зону. Примерь тонировку на 3D-модели или посчитай свою машину.</p>
+        <div class="chapter__cta">
+          <a class="btn btn--accent" href="#tint" data-magnetic>Примерить плёнку</a>
+          <a class="btn btn--ghost" href="#calc">Посчитать</a>
+        </div>
+      </div>
+    </article>
+  </div>
+</section>
+
+<!-- ============ 01 · ВИЗУАЛИЗАТОР ============ -->
+<section class="sec sec--glass" id="tint" data-wipe>
+  <span class="ghost" aria-hidden="true">VLT</span>
+  <div class="wrap">
+    <div class="sec__head">
+      <div>
+        <p class="eyebrow mono">[ 01 / ПРИМЕРКА ]</p>
+        <h2 class="h2 reveal-lines"><span class="ln"><span>Примерь тонировку</span></span><span class="ln"><span>до записи</span></span></h2>
+      </div>
+      <p class="sec__lead">Двигай ползунки — стёкла на 3D-модели темнеют в реальном времени. Меняй ракурс, сравнивай «до / после» и сразу переноси выбор в расчёт.</p>
+    </div>
+
+    <div class="viz" id="viz">
+      <div class="viz__stage">
+        <div class="viz__frame">
+          <canvas class="viz__canvas" role="img" aria-label="3D-модель Toyota Camry: стёкла темнеют по выбранной плёнке"></canvas>
+          <div class="viz__poster" aria-hidden="true"><span class="mono">ЗАГРУЖАЕМ 3D…</span></div>
+          <div class="viz__pins" aria-hidden="true"></div>
+          <div class="cmp" hidden>
+            <div class="cmp__line" aria-hidden="true"><span>↔</span></div>
+            <input class="cmp__range" type="range" min="3" max="97" value="50" aria-label="Граница сравнения «до / после»">
+            <span class="cmp__tag cmp__tag--l mono" aria-hidden="true">ДО</span><span class="cmp__tag cmp__tag--r mono" aria-hidden="true">ПОСЛЕ</span>
+          </div>
+        </div>
+        <div class="viz__views" role="group" aria-label="Ракурс">
+          <button type="button" class="chip" data-view="three" aria-pressed="true">3/4</button>
+          <button type="button" class="chip" data-view="side" aria-pressed="false">Сбоку</button>
+          <button type="button" class="chip" data-view="front" aria-pressed="false">Спереди</button>
+          <button type="button" class="chip" data-view="rear" aria-pressed="false">Сзади</button>
+          <button type="button" class="chip" data-view="top" aria-pressed="false">Сверху</button>
+        </div>
+        <p class="viz__caption mono">ЗАТЕМНЕНИЕ — СИМУЛЯЦИЯ · 3D: <a href="https://sketchfab.com/3d-models/toyota-camry-2020-236a5a6e2fa6420fbdf641f4800cd544" target="_blank" rel="noopener">Toyota Camry 2020, ItsDiyor, CC BY 4.0</a></p>
+      </div>
+
+      <div class="viz__panel">
+        <div class="ctrl" data-zone="windshield">
+          <div class="ctrl__top">
+            <label class="ctrl__label mono" for="vz-windshield">01 · ЛОБОВОЕ</label>
+            <output class="ctrl__val num" for="vz-windshield" id="vz-windshield-out">90%</output>
+          </div>
+          <input class="range" type="range" id="vz-windshield" min="5" max="90" step="1" value="90" aria-describedby="vz-windshield-spec">
+          <div class="ticks mono" aria-hidden="true"><span>5</span><span>35</span><span>50</span><span>70</span><span>90</span></div>
+          <p class="spec mono" id="vz-windshield-spec"></p>
+        </div>
+        <div class="ctrl" data-zone="front">
+          <div class="ctrl__top">
+            <label class="ctrl__label mono" for="vz-front">02 · ПЕРЕДНИЕ БОКОВЫЕ</label>
+            <output class="ctrl__val num" for="vz-front" id="vz-front-out">70%</output>
+          </div>
+          <input class="range" type="range" id="vz-front" min="5" max="90" step="1" value="70" aria-describedby="vz-front-spec">
+          <div class="ticks mono" aria-hidden="true"><span>5</span><span>35</span><span>50</span><span>70</span><span>90</span></div>
+          <p class="spec mono" id="vz-front-spec"></p>
+        </div>
+        <div class="ctrl" data-zone="rear">
+          <div class="ctrl__top">
+            <label class="ctrl__label mono" for="vz-rear">03 · ЗАДНЯЯ ПОЛУСФЕРА</label>
+            <output class="ctrl__val num" for="vz-rear" id="vz-rear-out">15%</output>
+          </div>
+          <input class="range" type="range" id="vz-rear" min="5" max="90" step="1" value="15" aria-describedby="vz-rear-spec">
+          <div class="ticks mono" aria-hidden="true"><span>5</span><span>35</span><span>50</span><span>70</span><span>90</span></div>
+          <p class="spec mono" id="vz-rear-spec"></p>
+        </div>
+
+        <div class="viz__tools">
+          <div class="presets" role="group" aria-label="Готовые варианты">
+            <button type="button" class="chip" data-preset="light">Светлая атермалка</button>
+            <button type="button" class="chip" data-preset="classic">Классика 35%</button>
+            <button type="button" class="chip" data-preset="dark">Глухая 5%</button>
+          </div>
+          <button class="btn btn--ghost btn--sm" type="button" id="viz-compare" aria-pressed="false">До / после</button>
+        </div>
+
+        <div class="verdict" id="viz-verdict" role="status" aria-live="polite">
+          <p class="verdict__title"></p>
+          <p class="verdict__text">Оценка без замера: реальный вид зависит от стекла, плёнки и освещения.</p>
+        </div>
+
+        <div class="viz__actions">
+          <a class="btn btn--accent" href="#calc" id="viz-to-calc" data-magnetic>Посчитать с этой плёнкой <span aria-hidden="true">→</span></a>
+          <button class="btn btn--ghost" type="button" id="viz-share">Поделиться</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 02 · УСЛУГИ ============ -->
+<section class="sec sec--light" id="services" data-wipe>
+  <span class="ghost" aria-hidden="true">ХАМ</span>
+  <div class="wrap">
+    <div class="sec__head">
+      <div>
+        <p class="eyebrow mono">[ 02 / УСЛУГИ ]</p>
+        <h2 class="h2 reveal-lines"><span class="ln"><span>Что мы делаем</span></span></h2>
+      </div>
+      <p class="sec__lead">Одна студия — стёкла, оптика и салон.</p>
+    </div>
+    <div class="cards">
+      <article class="card glare">
+        <img src="/assets/img/svc-tint.webp" alt="Мастер выгоняет тонировочную плёнку на боковом стекле" width="716" height="537" loading="lazy" decoding="async">
+        <div class="card__body">
+          <p class="card__num mono">01</p>
+          <h3 class="h3">Тонировка стёкол</h3>
+          <p>Тонировочные плёнки Суприм, LLumar и NDFOS. Атермальные — UltraVision и Спектрол. Обычная и атермальная тонировка — по единому прайсу. Подбираем вариант под автомобиль и задачу.</p>
+          <p class="spec mono">VLT 5–90% · ОБЫЧНАЯ / АТЕРМАЛЬНАЯ · ГОСТ 32565</p>
+          <div class="card__foot"><span class="price">от 2 500 ₽</span><a class="round" href="#calc" aria-label="Рассчитать тонировку">→</a></div>
+        </div>
+      </article>
+      <article class="card glare">
+        <img src="/assets/img/svc-lights.webp" alt="Фара автомобиля после оклейки защитной плёнкой" width="402" height="714" loading="lazy" decoding="async">
+        <div class="card__body">
+          <p class="card__num mono">02</p>
+          <h3 class="h3">Плёнка на фары</h3>
+          <p>Защищает оптику от камней и помутнения, можно тонировать.</p>
+          <p class="spec mono">ПРОЗРАЧНАЯ / ТОНИРОВАННАЯ · ГЛИСС ПРО · СПЕКТРОЛ</p>
+          <div class="card__foot"><span class="price">от 5 000 ₽</span><a class="round" href="#calc" aria-label="Рассчитать плёнку на фары">→</a></div>
+        </div>
+      </article>
+      <article class="card glare">
+        <img src="/assets/img/svc-leather.webp" alt="Кожаное сиденье с ромбовидной строчкой после реставрации" width="476" height="714" loading="lazy" decoding="async">
+        <div class="card__body">
+          <p class="card__num mono">03</p>
+          <h3 class="h3">Реставрация кожи</h3>
+          <p>Руль, сиденья, подлокотник: убираем потёртости и трещины.</p>
+          <p class="spec mono">РУЛЬ · СИДЕНЬЯ · ПОДЛОКОТНИК</p>
+          <div class="card__foot"><span class="price">по запросу</span><a class="round" href="#booking" data-service="Реставрация кожи" aria-label="Записаться на реставрацию кожи">→</a></div>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 03 · КАЛЬКУЛЯТОР ============ -->
+<section class="sec sec--light" id="calc" data-wipe>
+  <span class="ghost" aria-hidden="true">₽</span>
+  <div class="wrap">
+    <div class="sec__head">
+      <div>
+        <p class="eyebrow mono">[ 03 / РАСЧЁТ ]</p>
+        <h2 class="h2 reveal-lines"><span class="ln"><span>Посчитай за минуту</span></span></h2>
+      </div>
+      <p class="sec__lead">Выбери класс авто, отметь зоны на схеме и плёнку. Цена «от» — по нашему прайсу, итог согласуем до начала работ.</p>
+    </div>
+
+    <form class="calc" id="calc-form" novalidate>
+      <fieldset class="calc__step">
+        <legend class="mono"><span>A</span> КЛАСС АВТОМОБИЛЯ</legend>
+        <div class="choice">
+          <label><input type="radio" name="cls" value="small" checked><span>Седан / хэтчбек</span></label>
+          <label><input type="radio" name="cls" value="cross"><span>Кроссовер / универсал</span></label>
+          <label><input type="radio" name="cls" value="suv"><span>Внедорожник / минивэн</span></label>
+        </div>
+      </fieldset>
+
+      <div class="calc__grid">
+        <fieldset class="calc__step calc__zones">
+          <legend class="mono"><span>B</span> ЗОНЫ · НАЖМИ НА СТЕКЛО</legend>
+          <svg class="topview" viewBox="0 0 961 1383" aria-hidden="true">
+            <image href="/assets/img/topview-car.webp" x="170" y="0" width="621" height="1383"/>
+            <g class="zone" data-zone="windshield"><path d="M279 391 L287 438 L315 543 L331 593 L390 583 L468 577 L518 578 L551 581 L630 593 L646 543 L675 433 L682 391 L642 386 L536 381 L393 382 L319 386Z"/></g>
+            <g class="zone" data-zone="front"><path d="M698 468 L688 471 L662 603 L656 661 L654 739 L680 728 L698 715Z"/><path d="M263 468 L263 715 L281 728 L307 739 L305 661 L299 603 L273 471Z"/></g>
+            <g class="zone" data-zone="rear"><path d="M311 1043 L305 1092 L304 1156 L306 1190 L316 1196 L327 1188 L332 1189 L333 1202 L346 1190 L380 1195 L437 1198 L553 1197 L615 1190 L628 1202 L630 1188 L634 1188 L643 1196 L655 1190 L657 1156 L656 1085 L650 1041 L645 1036 L625 1042 L620 1041 L617 1043 L566 1049 L518 1052 L443 1052 L395 1049 L344 1043 L341 1041 L336 1042 L316 1036Z"/><path d="M687 945 L658 952 L660 965 L671 1002 L680 1012 L682 1008Z"/><path d="M274 945 L279 1008 L281 1012 L290 1002 L301 965 L303 952Z"/><path d="M697 768 L653 778 L652 868 L653 922 L656 945 L687 937 L695 841Z"/><path d="M264 768 L266 841 L274 937 L305 945 L308 922 L309 868 L308 778Z"/></g>
+            <g class="zone" data-zone="lights"><path d="M603 46 L621 59 L622 65 L631 75 L660 94 L680 114 L702 145 L710 167 L716 194 L718 186 L718 163 L715 149 L709 131 L692 103 L672 82 L650 65 L634 56Z"/><path d="M358 46 L327 56 L311 65 L289 82 L269 103 L257 121 L246 149 L243 163 L244 193 L246 191 L249 174 L259 145 L281 114 L301 94 L323 78 L330 75 L339 65 L340 59Z"/></g>
+            <g class="tags">
+              <g class="tag" data-zone="lights"><path d="M673 104 L747 104 L821 43"/><circle cx="673" cy="104" r="8"/><rect x="821" y="14" width="136" height="58" rx="29"/><text x="889" y="53" text-anchor="middle">ФАРЫ</text></g>
+              <g class="tag" data-zone="windshield"><path d="M440 418 L321 418 L203 337"/><circle cx="440" cy="418" r="8"/><rect x="4" y="308" width="199" height="58" rx="29"/><text x="103" y="347" text-anchor="middle">ЛОБОВОЕ</text></g>
+              <g class="tag" data-zone="front"><path d="M680 622 L708 622 L737 541"/><circle cx="680" cy="622" r="8"/><rect x="737" y="512" width="220" height="58" rx="29"/><text x="847" y="551" text-anchor="middle">ПЕРЕДНИЕ</text></g>
+              <g class="tag" data-zone="rear"><path d="M420 1061 L301 1061 L182 1160"/><circle cx="420" cy="1061" r="8"/><rect x="4" y="1131" width="178" height="58" rx="29"/><text x="93" y="1170" text-anchor="middle">ЗАДНИЕ</text></g>
+            </g>
+          </svg>
+          <p class="tv-credit mono">3D: <a href="https://sketchfab.com/3d-models/toyota-camry-2020-236a5a6e2fa6420fbdf641f4800cd544" target="_blank" rel="noopener">Toyota Camry 2020, ItsDiyor, CC BY 4.0</a></p>
+          <div class="zlist">
+            <label class="zrow"><input type="checkbox" name="zone" value="front" checked><span class="zrow__name">Передние боковые</span><span class="zrow__price mono">от 4 000 ₽</span></label>
+            <label class="zrow"><input type="checkbox" name="zone" value="rear" checked><span class="zrow__name">Задняя полусфера <small>задние боковые + заднее</small></span><span class="zrow__price mono">от 5 000 ₽</span></label>
+            <label class="zrow"><input type="checkbox" name="zone" value="windshield"><span class="zrow__name">Лобовое <small>атермальная или полоса до 140 мм</small></span><span class="zrow__price mono">по запросу</span></label>
+            <label class="zrow"><input type="checkbox" name="zone" value="lights"><span class="zrow__name">Плёнка на фары</span><span class="zrow__price mono">от 5 000 ₽</span></label>
+            <label class="zrow"><input type="checkbox" name="zone" value="removal"><span class="zrow__name">Снять старую плёнку</span><span class="zrow__price mono">от 1 000 ₽</span></label>
+          </div>
+        </fieldset>
+
+        <div class="calc__side">
+          <fieldset class="calc__step" id="film-front">
+            <legend class="mono"><span>C</span> ПЛЁНКА · ПЕРЕДНИЕ</legend>
+            <div class="choice choice--films">
+              <label><input type="radio" name="ff" value="80" checked><span><b>80%</b> атермальная</span></label>
+              <label><input type="radio" name="ff" value="50"><span><b>50%</b></span></label>
+              <label><input type="radio" name="ff" value="35"><span><b>35%</b></span></label>
+              <label><input type="radio" name="ff" value="15"><span><b>15%</b></span></label>
+              <label><input type="radio" name="ff" value="5"><span><b>5%</b></span></label>
+            </div>
+          </fieldset>
+          <fieldset class="calc__step" id="film-rear">
+            <legend class="mono"><span>C</span> ПЛЁНКА · ЗАДНИЕ</legend>
+            <div class="choice choice--films">
+              <label><input type="radio" name="fr" value="35"><span><b>35%</b></span></label>
+              <label><input type="radio" name="fr" value="15" checked><span><b>15%</b></span></label>
+              <label><input type="radio" name="fr" value="5"><span><b>5%</b> «глухая»</span></label>
+              <label><input type="radio" name="fr" value="80"><span><b>80%</b> атермальная</span></label>
+            </div>
+          </fieldset>
+          <fieldset class="calc__step" id="film-lights" hidden>
+            <legend class="mono"><span>C</span> ПЛЁНКА · ФАРЫ</legend>
+            <div class="choice">
+              <label><input type="radio" name="fl" value="clear" checked><span>Прозрачная защитная</span></label>
+              <label><input type="radio" name="fl" value="tint"><span>Тонированная</span></label>
+            </div>
+          </fieldset>
+
+          <div class="total" aria-live="polite">
+            <p class="total__label mono" id="calc-pack">ПОЛНЫЙ КРУГ</p>
+            <p class="total__sum"><span class="total__from">от</span> <span id="calc-sum" class="num">9 000</span> ₽</p>
+            <ul class="total__lines mono" id="calc-lines"></ul>
+            <p class="note">Для кроссоверов и внедорожников стоимость может быть выше — уточним по модели. Обычная и атермальная плёнка — по одному прайсу.</p>
+            <div class="total__cta">
+              <a class="btn btn--accent" id="calc-tg" href="https://t.me/xamautoufa" target="_blank" rel="noopener" data-magnetic>Отправить расчёт в Telegram</a>
+              <button class="btn btn--ghost" type="button" id="calc-copy">Скопировать текст</button>
+              <a class="btn btn--ghost" href="#booking" id="calc-book">Оставить заявку</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </form>
+  </div>
+</section>
+
+<!-- ============ 04 · ЦЕНЫ ============ -->
+<section class="sec sec--glass" id="prices" data-wipe>
+  <span class="ghost" aria-hidden="true">ПРАЙС</span>
+  <div class="wrap">
+    <div class="sec__head">
+      <div>
+        <p class="eyebrow mono">[ 04 / ПРАЙС ]</p>
+        <h2 class="h2 reveal-lines"><span class="ln"><span>Услуги и цены</span></span></h2>
+      </div>
+      <p class="sec__lead">Цены «от» зависят от размера автомобиля, выбранной плёнки и сложности работ. Итоговую стоимость и состав согласуем до начала установки.</p>
+    </div>
+    <div class="prices">
+      <details class="pgroup" name="prices" open>
+        <summary><span><span class="pgroup__title">Тонировка</span><span class="pgroup__sub">Обычная и атермальная — единый прайс</span></span><span class="pgroup__icon" aria-hidden="true"></span></summary>
+        <p class="spec mono">ОБЫЧНАЯ: СУПРИМ · LLUMAR · NDFOS — АТЕРМАЛЬНАЯ: ULTRAVISION · СПЕКТРОЛ</p>
+        <table class="ptable">
+          <tr><th scope="row">Полный круг<small>Передние боковые, задние боковые и заднее стекло</small></th><td>от 9 000 ₽</td></tr>
+          <tr><th scope="row">Передняя полусфера<small>Тонировка передних боковых стёкол</small></th><td>от 4 000 ₽</td></tr>
+          <tr><th scope="row">Задняя полусфера<small>Задние боковые стёкла и заднее стекло</small></th><td>от 5 000 ₽</td></tr>
+          <tr><th scope="row">Отдельные боковые стёкла<small>Состав работ уточним по вашему автомобилю</small></th><td>от 2 500 ₽</td></tr>
+        </table>
+      </details>
+      <details class="pgroup" name="prices">
+        <summary><span><span class="pgroup__title">Защита</span><span class="pgroup__sub">Плёнка на кузов и оптику</span></span><span class="pgroup__icon" aria-hidden="true"></span></summary>
+        <p class="spec mono">ГЛИСС ПРО · СПЕКТРОЛ</p>
+        <table class="ptable">
+          <tr><th scope="row">Все зоны риска <em class="badge mono">Акция</em><small>Капот, передний бампер, зеркала, фары, передние крылья, полоса на крышу, стойки, зоны под ручками и пороги</small></th><td>40 000 ₽</td></tr>
+          <tr><th scope="row">Плёнка на фары<small>Защитная оклейка оптики. Состав уточним при записи</small></th><td>от 5 000 ₽</td></tr>
+        </table>
+      </details>
+      <details class="pgroup" name="prices">
+        <summary><span><span class="pgroup__title">Дополнительно</span><span class="pgroup__sub">Подготовка к новой тонировке</span></span><span class="pgroup__icon" aria-hidden="true"></span></summary>
+        <table class="ptable">
+          <tr><th scope="row">Снятие тонировочной плёнки<small>Со всех стёкол. Зависит от состояния плёнки и сложности снятия</small></th><td>от 1 000 ₽</td></tr>
+          <tr><th scope="row">Реставрация кожи<small>Руль, сиденья, подлокотник</small></th><td>по запросу</td></tr>
+        </table>
+      </details>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 05 · ЗАЩИТА ============ -->
+<section class="sec sec--dark" id="protection" data-wipe>
+  <span class="ghost" aria-hidden="true">PPF</span>
+  <div class="wrap">
+    <div class="sec__head">
+      <div>
+        <p class="eyebrow mono">[ 05 / ЗАЩИТА ЗОН РИСКА ]</p>
+        <h2 class="h2 reveal-lines"><span class="ln"><span>Защита,</span></span><span class="ln"><span>которую не видно</span></span></h2>
+      </div>
+      <p class="sec__lead">Нажми на точку на машине — приблизим деталь, подсветим зону оклейки и расскажем, от чего она защищает.</p>
+    </div>
+
+    <div class="offer">
+      <div><span class="mono">АКЦИЯ · ВСЕ 9 ЗОН</span><strong class="num">40 000 ₽</strong></div>
+      <p>Капот, передний бампер, зеркала, фары, передние крылья, полоса на крышу, стойки, зоны под ручками и пороги. Плёнки: Глисс Про / Спектрол.</p>
+      <a class="btn btn--ghost btn--sm" href="#booking" data-service="Защита зон риска">Обсудить оклейку →</a>
+    </div>
+
+    <div class="prot" id="prot">
+      <div class="prot__stage">
+        <canvas class="prot__canvas" aria-hidden="true"></canvas>
+        <div class="prot__dots" aria-hidden="false"></div>
+        <p class="prot__hint mono">ВЫБЕРИ ДЕТАЛЬ НА АВТОМОБИЛЕ</p>
+        <button type="button" class="prot__reset chip" hidden>← Весь автомобиль</button>
+        <div class="prot__card" id="prot-card" role="region" aria-live="polite" aria-labelledby="prot-title" tabindex="-1" hidden>
+          <button type="button" class="prot__close" aria-label="Закрыть">×</button>
+          <p class="mono prot__num" id="prot-num">01 / 09</p>
+          <h3 id="prot-title">Капот</h3>
+          <p id="prot-desc"></p>
+          <p class="prot__detail" id="prot-detail"></p>
+          <a class="btn btn--accent btn--sm" href="#booking" data-service="Защита зон риска">Рассчитать оклейку →</a>
+        </div>
+        <p class="prot__credit mono">3D: <a href="https://sketchfab.com/3d-models/toyota-camry-2020-236a5a6e2fa6420fbdf641f4800cd544" target="_blank" rel="noopener">Toyota Camry 2020, ItsDiyor, CC BY 4.0</a></p>
+      </div>
+      <div class="prot__list" role="group" aria-label="Зоны защиты">
+        <button type="button" data-zone="hood" aria-pressed="false">Капот</button>
+        <button type="button" data-zone="bumper" aria-pressed="false">Передний бампер</button>
+        <button type="button" data-zone="mirrors" aria-pressed="false">Зеркала</button>
+        <button type="button" data-zone="lights" aria-pressed="false">Фары</button>
+        <button type="button" data-zone="fenders" aria-pressed="false">Передние крылья</button>
+        <button type="button" data-zone="roof" aria-pressed="false">Полоса на крышу</button>
+        <button type="button" data-zone="pillars" aria-pressed="false">Стойки</button>
+        <button type="button" data-zone="handles" aria-pressed="false">Под ручками</button>
+        <button type="button" data-zone="sills" aria-pressed="false">Пороги</button>
+      </div>
+      <p class="note">Подсветка показывает зону оклейки на 3D-модели, это не фото выполненной работы. Возможность и состав работ уточняются по автомобилю. Плёнка не гарантирует защиту при любом воздействии. Стоимость отдельного элемента и условия гарантии — при расчёте.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 06 · ПРОЦЕСС ============ -->
+<section class="sec sec--light" id="process" data-wipe>
+  <span class="ghost" aria-hidden="true">04</span>
+  <div class="wrap">
+    <div class="sec__head">
+      <div>
+        <p class="eyebrow mono">[ 06 / ПРОЦЕСС ]</p>
+        <h2 class="h2 reveal-lines"><span class="ln"><span>Как мы работаем</span></span></h2>
+      </div>
+      <p class="sec__lead">От заявки до выдачи — 4 шага. Всё прозрачно.</p>
+    </div>
+    <ol class="steps">
+      <li class="step"><span class="step__n mono">01</span><h3 class="h3">Заявка</h3><p>Пишешь в директ, Telegram или оставляешь заявку на сайте.</p></li>
+      <li class="step"><span class="step__n mono">02</span><h3 class="h3">Подбор плёнки</h3><p>Показываем образцы плёнки и помогаем выбрать процент под закон и задачу.</p></li>
+      <li class="step"><span class="step__n mono">03</span><h3 class="h3">Поклейка</h3><p>Работаем в чистом боксе. Раскрой по лекалу, выгонка, термоусадка.</p></li>
+      <li class="step"><span class="step__n mono">04</span><h3 class="h3">Выдача</h3><p>Проверяем результат вместе с тобой, даём советы по уходу, гарантия 1 год.</p></li>
+    </ol>
+  </div>
+</section>
+
+<!-- ============ 07 · РАБОТЫ ============ -->
+<section class="sec sec--glass" id="works" data-wipe>
+  <span class="ghost" aria-hidden="true">UFA</span>
+  <div class="wrap">
+    <div class="sec__head">
+      <div>
+        <p class="eyebrow mono">[ 07 / ПОРТФОЛИО ]</p>
+        <h2 class="h2 reveal-lines"><span class="ln"><span>Наши работы</span></span></h2>
+      </div>
+      <div class="sec__lead">
+        <p>Реальные машины наших клиентов, снятые в нашем боксе. Больше — в Instagram<sup>*</sup> и VK.</p>
+        <a class="btn btn--ghost btn--sm" href="https://instagram.com/xam_auto_ufa" target="_blank" rel="noopener">@xam_auto_ufa →</a>
+      </div>
+    </div>
+    <div class="works">
+      <figure class="work work--a glare"><img src="/assets/img/work-gclass.webp" alt="Mercedes G-Class после тонировки в боксе студии" width="900" height="1200" loading="lazy" decoding="async"><figcaption class="mono">Mercedes G-Class · лобовое · 35%</figcaption></figure>
+      <figure class="work work--b glare"><img src="/assets/img/work-lc100.webp" alt="Toyota Land Cruiser 100 с атермальной плёнкой" width="677" height="902" loading="lazy" decoding="async"><figcaption class="mono">Toyota Land Cruiser 100 · атермальная с тёмным оттенком · 83%</figcaption></figure>
+      <figure class="work work--c glare"><img src="/assets/img/work-fielder.webp" alt="Toyota Corolla Fielder с тонировкой задней полусферы 5%" width="1000" height="750" loading="lazy" decoding="async"><figcaption class="mono">Toyota Corolla Fielder · задняя полусфера · 5%</figcaption></figure>
+      <figure class="work work--d glare"><img src="/assets/img/work-cerato.webp" alt="Kia Cerato с тонированными фарами" width="1000" height="750" loading="lazy" decoding="async"><figcaption class="mono">Kia Cerato · фары · 50%</figcaption></figure>
+      <figure class="work work--e glare"><img src="/assets/img/work-priora.webp" alt="Lada Priora с тонировкой передней полусферы" width="960" height="1280" loading="lazy" decoding="async"><figcaption class="mono">Lada Priora · передняя полусфера · 15%</figcaption></figure>
+      <figure class="work work--f glare"><img src="/assets/img/work-mondeo.webp" alt="Ford Mondeo после тонировки" width="1000" height="750" loading="lazy" decoding="async"><figcaption class="mono">Ford Mondeo · лобовое 15% · бока 5%</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 08 · ОТЗЫВЫ ============ -->
+<section class="sec sec--light" id="reviews" data-wipe>
+  <span class="ghost" aria-hidden="true">5,0</span>
+  <div class="wrap">
+    <div class="sec__head">
+      <div>
+        <p class="eyebrow mono">[ 08 / ОТЗЫВЫ ]</p>
+        <h2 class="h2 reveal-lines"><span class="ln"><span>Что говорят клиенты</span></span></h2>
+      </div>
+      <a class="rating glare" href="https://2gis.ru/ufa/geo/70000001110885639" target="_blank" rel="noopener">
+        <span class="rating__n num">5,0</span>
+        <span><span class="rating__stars" aria-label="5 из 5">★★★★★</span><span class="rating__src mono">2ГИС · 10 ОЦЕНОК</span></span>
+      </a>
+    </div>
+    <div class="reviews">
+      <blockquote class="review">
+        <p>Приехал к ребятам затонировать свою машинку, многие не берутся за старые мерсы, они без вопросов подошли к этому и затонировали по отличной цене</p>
+        <footer><b>Влад</b><span class="mono">18.03.2026 · 2ГИС</span></footer>
+      </blockquote>
+      <blockquote class="review">
+        <p>Заехал за качественной пленкой и не прогадал! Парни отлично знают свою работу, сделали все быстро и качественно!</p>
+        <footer><b>Ярослав</b><span class="mono">03.02.2026 · 2ГИС</span></footer>
+      </blockquote>
+      <blockquote class="review">
+        <p>Отличная тонировка! Машина преобразилась, стало комфортнее, брутальнее. Чётко обговорили по поводу пленки и процент светопропускания. Я доволен, взял 5% на задний полукруг — и приватно, и ночью видно отлично</p>
+        <footer><b>Артур</b><span class="mono">31.01.2026 · 2ГИС</span></footer>
+      </blockquote>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 09 · FAQ ============ -->
+<section class="sec sec--glass" id="faq" data-wipe>
+  <span class="ghost" aria-hidden="true">FAQ</span>
+  <div class="wrap faq">
+    <div class="faq__head">
+      <p class="eyebrow mono">[ 09 / ВОПРОСЫ ]</p>
+      <h2 class="h2 reveal-lines"><span class="ln"><span>Частые</span></span><span class="ln"><span>вопросы</span></span></h2>
+      <p class="sec__lead">Не нашёл ответ? Напиши в директ или Telegram — ответим.</p>
+    </div>
+    <div class="faq__list">
+      <details class="qa" name="faq" open>
+        <summary><h3>Чем атермальная плёнка отличается от обычной?</h3><span class="qa__icon" aria-hidden="true"></span></summary>
+        <div class="qa__a"><p>Обычная тонировка затемняет стекло. Атермальная почти прозрачная, но задерживает часть тепла от солнца, поэтому салон меньше нагревается. У нас обычная и атермальная тонировка стоят по одному прайсу: Суприм, LLumar и NDFOS — обычные, UltraVision и Спектрол — атермальные.</p></div>
+      </details>
+      <details class="qa" name="faq">
+        <summary><h3>Сколько времени занимает тонировка?</h3><span class="qa__icon" aria-hidden="true"></span></summary>
+        <div class="qa__a"><p>Ориентировочно: задняя полусфера — 1–2 часа, полный круг — около 3 часов, комплексная защитная оклейка — 1–2 дня. Это предварительные сроки: уточним их при записи по модели автомобиля и составу работ.</p></div>
+      </details>
+      <details class="qa" name="faq">
+        <summary><h3>Когда можно опускать стёкла?</h3><span class="qa__icon" aria-hidden="true"></span></summary>
+        <div class="qa__a"><p>Через три дня. Плёнке нужно просохнуть, иначе край может сдвинуться.</p></div>
+      </details>
+      <details class="qa" name="faq">
+        <summary><h3>Какая гарантия?</h3><span class="qa__icon" aria-hidden="true"></span></summary>
+        <div class="qa__a"><p>Гарантия 1 год на установку. Если отошёл край или появился пузырь — приезжай, переклеим.</p></div>
+      </details>
+      <details class="qa" name="faq">
+        <summary><h3>Снимаете старую тонировку?</h3><span class="qa__icon" aria-hidden="true"></span></summary>
+        <div class="qa__a"><p>Да. Снятие плёнки со всех стёкол автомобиля — от 1 000 ₽. Стоимость зависит от состояния плёнки и сложности снятия; уточним после осмотра.</p></div>
+      </details>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 10 · ЗАПИСЬ ============ -->
+<section class="sec booking" id="booking" data-wipe>
+  <div class="wrap booking__in">
+    <div class="booking__info">
+      <p class="eyebrow mono">[ 10 / ЗАПИСЬ ]</p>
+      <h2 class="h2 reveal-lines"><span class="ln"><span>Запишись</span></span><span class="ln"><span>на услугу</span></span></h2>
+      <p class="sec__lead">Оставь заявку — перезвоним, уточним детали и подберём удобное время.</p>
+      <address class="contacts">
+        <div><span class="mono">ТЕЛЕФОН</span><a href="tel:+79872426515">+7 987 242-65-15</a></div>
+        <div><span class="mono">TELEGRAM</span><a href="https://t.me/xamautoufa" target="_blank" rel="noopener">t.me/xamautoufa</a></div>
+        <div><span class="mono">АДРЕС</span><a href="https://2gis.ru/ufa/geo/70000001110885639" target="_blank" rel="noopener">Уфа, ул. Менделеева, 137к1,<br>паркинг «Иремель», 2 этаж</a></div>
+        <div><span class="mono">РЕЖИМ</span><p>Ежедневно, 8:00 – 23:00</p></div>
+      </address>
+    </div>
+
+    <div class="form-card">
+      <form class="bform" id="booking-form" novalidate>
+        <p class="bform__title">Запись на услугу</p>
+        <label class="field"><span class="mono">ИМЯ</span><input name="name" data-booking-field="name" maxlength="80" autocomplete="name" required></label>
+        <label class="field"><span class="mono">ТЕЛЕФОН</span><input name="phone" data-booking-field="phone" type="tel" maxlength="32" autocomplete="tel" placeholder="+7" required></label>
+        <label class="field"><span class="mono">МАРКА И МОДЕЛЬ</span><input name="car" data-booking-field="car" maxlength="120" autocomplete="off"></label>
+        <fieldset class="bform__svc">
+          <legend class="mono">УСЛУГА</legend>
+          <div class="choice">
+            <label><input type="radio" name="service" value="Тонировка" checked><span>Тонировка</span></label>
+            <label><input type="radio" name="service" value="Фары"><span>Фары</span></label>
+            <label><input type="radio" name="service" value="Реставрация кожи"><span>Реставрация кожи</span></label>
+            <label><input type="radio" name="service" value="Защита зон риска"><span>Защита зон риска</span></label>
+          </div>
+        </fieldset>
+        <button class="btn btn--accent btn--wide" type="submit" data-magnetic>Записаться <span aria-hidden="true">→</span></button>
+        <p class="bform__error" id="booking-error" role="alert" hidden></p>
+        <p class="note">Данные формы передаются студии для связи по заявке. <a href="/privacy.html">Что отправляется</a></p>
+      </form>
+      <div class="bform__done" id="booking-done" hidden tabindex="-1">
+        <p class="bform__title">Заявка принята</p>
+        <p>Перезвоним в течение 15 минут в рабочее время. Если срочно — звони: <a href="tel:+79872426515">+7 987 242-65-15</a></p>
+      </div>
+      <noscript><p class="note">Форма работает с включённым JavaScript. Без него — звоните: <a href="tel:+79872426515">+7 987 242-65-15</a>.</p></noscript>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap foot__in">
+    <img src="/assets/img/logo.webp" alt="ХАМ UFA AUTO" width="110" height="48" loading="lazy">
+    <nav class="foot__links" aria-label="Соцсети">
+      <a href="https://instagram.com/xam_auto_ufa" target="_blank" rel="noopener">Instagram<sup>*</sup></a>
+      <a href="https://vk.ru/hamauto" target="_blank" rel="noopener">VK</a>
+      <a href="https://t.me/xamautoufa" target="_blank" rel="noopener">Telegram</a>
+      <a href="https://2gis.ru/ufa/geo/70000001110885639" target="_blank" rel="noopener">2ГИС</a>
+    </nav>
+    <p class="mono foot__copy">© 2026 XAM UFA AUTO · <a href="/privacy.html">Обработка заявки</a></p>
+  </div>
+  <p class="wrap foot__meta">* Instagram принадлежит компании Meta, признанной экстремистской организацией и запрещённой в России.</p>
+</footer>
+</body>
+</html>
