@@ -536,3 +536,11 @@ h1,h2,h3,p{margin:0}
   .story__credit{top:auto;bottom:44px;right:var(--gut)}
 }
 @media (prefers-reduced-motion:reduce){.chapter__card{opacity:1;transform:none}}
+.story__credit a{text-decoration:underline;text-underline-offset:2px;pointer-events:auto}
+/* калькулятор: машина слева, список справа, подпись под машиной */
+.calc__zones{grid-template-areas:"lg lg" "car list" "credit list"}
+.calc__zones legend{grid-area:lg}
+.topview{grid-area:car;max-height:600px}
+.zlist{grid-area:list}
+.tv-credit{grid-area:credit;margin-top:0}
+@media (max-width:700px){.calc__zones{grid-template-areas:"lg" "car" "credit" "list"}.topview{max-height:460px}}
