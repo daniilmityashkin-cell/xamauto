@@ -86,8 +86,14 @@ const draw = time => {
 
 if (reduced) { draw(20000); return; }
 let raf = 0, last = 0;
+let scene3d = 0;
+if ('IntersectionObserver' in window) {
+  const io = new IntersectionObserver(es => es.forEach(e => { scene3d += e.isIntersecting ? 1 : -1; scene3d = Math.max(0, scene3d); }));
+  ['story', 'protection', 'tint'].forEach(id => { const el = document.getElementById(id); if (el) io.observe(el); });
+}
 const frame = now => {
   raf = requestAnimationFrame(frame);
+  if (scene3d && mobile) return;                         // фон под 3D-сценой не виден - не грузим видеокарту телефона
   if (mobile && now - last < 33) return;
   last = now;
   draw(now);

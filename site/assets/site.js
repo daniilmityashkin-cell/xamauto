@@ -245,3 +245,8 @@ if (!reduced && 'IntersectionObserver' in window) {
     box.hidden = true;
   });
 })();
+
+/* «Примерка» (3D) грузится только на компьютере и планшете: на телефоне блока нет */
+if (!matchMedia('(max-width: 760px)').matches) {
+  const sc = document.createElement('script'); sc.type = 'module'; sc.src = '/assets/viz3d.js'; document.head.appendChild(sc);
+}

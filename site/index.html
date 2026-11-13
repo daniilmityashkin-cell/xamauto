@@ -100,7 +100,6 @@
 <script src="/assets/site.js" defer></script>
 <script src="/assets/flow.js" defer></script>
 <script src="/assets/story.js" type="module"></script>
-<script src="/assets/viz3d.js" type="module"></script>
 <script src="/assets/protection3d.js" type="module"></script>
 </head>
 <body>
@@ -122,7 +121,7 @@
     <button class="nav__burger" type="button" aria-expanded="false" aria-controls="menu" aria-label="Меню"><span></span><span></span></button>
   </div>
   <nav class="menu" id="menu" aria-label="Меню" hidden>
-    <a href="#tint">Примерка тонировки</a>
+    <a class="hide-phone" href="#tint">Примерка тонировки</a>
     <a href="#calc">Калькулятор</a>
     <a href="#services">Услуги</a>
     <a href="#prices">Цены</a>
@@ -152,7 +151,7 @@
     <p class="hero__lead">Клеим чисто, без пузырей и пыли. Подберём плёнку под твою машину и задачу - и покажем результат заранее.</p>
     <div class="hero__cta">
       <a class="btn btn--accent" href="#booking">Записаться на тонировку <span aria-hidden="true">→</span></a>
-      <a class="btn btn--ghost" href="#tint">Примерить плёнку</a>
+      <a class="btn btn--ghost hide-phone" href="#tint">Примерить плёнку</a>
     </div>
     <dl class="stats">
       <div class="stat glare">
@@ -203,7 +202,7 @@
       <div class="chapter__card">
         <p class="eyebrow mono">[ 00 / ЗОНЫ ]</p>
         <h2 class="chapter__title">У каждого стекла свои правила</h2>
-        <p>Листай - покажем, что и как тонируем и где проходит граница закона.</p>
+        <p>Листай - покажем, что и как тонируем на каждой зоне.</p>
         <p class="spec mono">4 ЗОНЫ · 5 БРЕНДОВ ПЛЁНОК · ГАРАНТИЯ 1 ГОД</p>
       </div>
     </article>
@@ -242,10 +241,10 @@
     <article class="chapter chapter--r">
       <div class="chapter__card">
         <p class="eyebrow mono">[ 05 / ПОЛНЫЙ КРУГ ]</p>
-        <h2 class="chapter__title">Полный круг - от 9 000 ₽</h2>
-        <p>Подберём процент под каждую зону. Примерь тонировку на 3D-модели или посчитай свою машину.</p>
+        <h2 class="chapter__title">Полный круг - от 9&nbsp;000&nbsp;₽</h2>
+        <p>Подберём процент под каждую зону. Посчитай стоимость для своей машины - это займёт минуту.</p>
         <div class="chapter__cta">
-          <a class="btn btn--accent" href="#tint">Примерить плёнку</a>
+          <a class="btn btn--accent hide-phone" href="#tint">Примерить плёнку</a>
           <a class="btn btn--ghost" href="#calc">Посчитать</a>
         </div>
       </div>

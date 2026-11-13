@@ -77,7 +77,7 @@ stage.load('/assets/models/camry.glb').then(() => {
 function viewFor(z) {
   const i = z.info, d = new THREE.Vector3(...z.dir).normalize();
   const look = i.center.clone(); look.y -= .02;
-  const dist = z.dist * (stage.W / stage.H < .9 ? 1.25 : 1);
+  const dist = z.dist * (stage.W / stage.H < .9 ? 1.45 : 1);
   return { pos: look.clone().addScaledVector(d, dist), look };
 }
 
@@ -95,6 +95,7 @@ function select(id, fromList) {
   dots.forEach(d => d.setAttribute('aria-expanded', String(d.dataset.zone === id)));
   root.querySelectorAll('.prot__list button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.zone === id)));
   if (fromList) card.focus({ preventScroll: true });
+  if (stage.W / stage.H < .9) stage3.scrollIntoView({ block: 'center', behavior: reduced ? 'auto' : 'smooth' });
   kick();
 }
 function reset(focus) {
@@ -124,6 +125,9 @@ function frame(now) {
     if (!hovering) homeAngle += dt * .16;
     rig.pos.copy(homePos(homeAngle)); rig._apply();
   }
+  // вертикальный экран: деталь поднимаем в верхнюю часть кадра, снизу - карточка с описанием
+  if (stage.W / stage.H < .9 && active) stage.camera.setViewOffset(stage.W, stage.H, 0, stage.H * .2, stage.W, stage.H);
+  else stage.camera.clearViewOffset();
   stage.render(now, dt);
   // метки: проекция якорей на зоны; прячем те, что смотрят от камеры
   ZONES.forEach((z, i) => {

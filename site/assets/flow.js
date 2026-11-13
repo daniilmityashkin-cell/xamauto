@@ -21,8 +21,9 @@ const absTop = el => el.getBoundingClientRect().top + scrollY;
 function stops() {
   const out = [];
   SECTIONS.forEach(el => {
+    if (!el.getClientRects().length) return;                       // секция скрыта (например, «Примерка» на телефоне)
     if (el === story) {
-      const vh = innerHeight, t = absTop(story), n = story.querySelectorAll('.chapter').length;
+      const ch = story.querySelector('.chapter'), vh = (ch && ch.offsetHeight) || innerHeight, t = absTop(story), n = story.querySelectorAll('.chapter').length;
       for (let i = 0; i < n; i++) out.push(Math.round(t + i * vh));
     } else out.push(Math.round(el === SECTIONS[0] ? 0 : absTop(el) - NAV_OFFSET));
   });
@@ -56,7 +57,7 @@ addEventListener('scroll', () => {
 }, { passive: true });
 const fly = top => { pending = Math.max(0, Math.round(top)); lock = performance.now() + (reduced ? 150 : 2000); goTo(top); };
 function storyMetrics() {
-  const vh = innerHeight, top = absTop(story), total = story.offsetHeight - vh;
+  const ch = story.querySelector('.chapter'), vh = (ch && ch.offsetHeight) || innerHeight, top = absTop(story), total = story.offsetHeight - vh;
   return { vh, top, total, pos: scrollY - top, last: Math.round(total / vh) };
 }
 // возвращает true, если событие обработано историей
@@ -94,4 +95,44 @@ if (story && finePointer) {
   });
 }
 
+
+// ---------- телефон: свайп внутри истории = одна глава ----------
+if (story && !finePointer) {
+  let y0 = null, done = false, settle = 0;
+  const range = () => { const m = storyMetrics(); return { ...m, inside: m.pos > -m.vh * .35 && m.pos < m.total + m.vh * .35 }; };
+  let mode = null;   // режим жеста определяется один раз: 'story' - листаем главы, 'native' - обычная прокрутка
+  addEventListener('touchstart', e => { if (e.touches.length === 1) { y0 = e.touches[0].clientY; done = false; mode = null; } }, { passive: true });
+  addEventListener('touchmove', e => {
+    if (y0 === null || mode === 'native') return;
+    const dy = y0 - e.touches[0].clientY, dir = Math.sign(dy);
+    if (mode === null) {
+      if (Math.abs(dy) < 4) return;
+      const m = range();
+      const edge = (Math.abs(m.pos) <= 2 && dir < 0) || (Math.abs(m.pos - m.total) <= 2 && dir > 0);
+      mode = m.inside && !edge ? 'story' : 'native';
+      if (mode === 'native') return;
+    }
+    e.preventDefault();
+    if (!done && Math.abs(dy) > 24 && performance.now() >= lock) { done = true; stepStory(dir); }
+  }, { passive: false });
+  addEventListener('touchend', () => { y0 = null; }, { passive: true });
+  // если страница «доехала» по инерции и остановилась между главами - мягко досаживаем на ближайшую
+  addEventListener('scroll', () => {
+    clearTimeout(settle);
+    settle = setTimeout(() => {
+      if (pending !== null || y0 !== null) return;
+      const m = range(); if (m.pos <= 2 || m.pos >= m.total - 2 || !m.inside) return;
+      const k = Math.round(m.pos / m.vh), off = Math.abs(m.pos - k * m.vh);
+      if (off > 3) fly(m.top + k * m.vh);
+    }, 160);
+  }, { passive: true });
+}
+
+// «Пропустить 3D»: на телефоне «Примерки» нет - ведём к следующей видимой секции
+const skip = story && story.querySelector('[data-skip]');
+if (skip) skip.addEventListener('click', e => {
+  const next = SECTIONS.slice(SECTIONS.indexOf(story) + 1).find(el => el.getClientRects().length);
+  if (!next) return;
+  e.preventDefault(); goTo(absTop(next) - NAV_OFFSET);
+});
 })();

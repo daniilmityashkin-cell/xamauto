@@ -780,3 +780,31 @@ h1,h2,h3,p{margin:0}
 @media (max-width:520px){.cookie{flex-direction:column;align-items:stretch;left:10px;right:10px;bottom:62px}}
 
 @media (max-width:760px){.prot__card{position:relative;left:0!important;right:auto;bottom:auto!important;width:auto;margin:12px var(--gut) 0}.prot__close{right:12px}}
+
+/* ===================== ТЕЛЕФОН ===================== */
+@media (max-width:760px){
+  .hide-phone,#tint{display:none!important}
+  /* 3D-история: карточка стоит на месте, меняется вместе с ракурсом */
+  .chapter,.chapter--r{align-items:flex-end;padding-bottom:calc(78px + env(safe-area-inset-bottom))}
+  .chapter__card{padding:18px 18px 16px;border-radius:20px;opacity:0;transform:translateY(10px);transition:opacity .45s var(--ease),transform .55s var(--ease)}
+  .chapter.is-active .chapter__card{opacity:1;transform:none}
+  .story.is-pinned .chapter__card{position:fixed;left:12px;right:12px;bottom:calc(78px + env(safe-area-inset-bottom));width:auto;z-index:4}
+  .story.is-pinned .chapter:not(.is-active) .chapter__card{pointer-events:none}
+  .chapter__title{font-size:clamp(22px,6.4vw,28px);margin-bottom:10px}
+  .chapter__card>p:not([class]){font-size:14px;line-height:1.55}
+  .chapter__card .spec{margin-top:12px;padding-top:10px;font-size:10px}
+  .chapter__cta{margin-top:14px}
+  .story__hud-row{height:58px;font-size:10px;gap:10px}
+  .story__skip{min-height:34px;padding:0 12px;font-size:10px}
+  /* защита зон: карточка поверх нижней части сцены */
+  .prot__stage{-webkit-mask-image:none;mask-image:none;position:relative;border-radius:0}
+  .prot__canvas{aspect-ratio:3/4.1}
+  .prot__card{position:absolute!important;left:10px!important;right:10px!important;bottom:10px!important;margin:0!important;width:auto!important;padding:14px 16px 14px;border-radius:16px;max-height:52%;overflow:auto}
+  .prot__card h3{font-size:18px;margin:4px 34px 6px 0}
+  .prot__card p{font-size:13px;line-height:1.5;margin-bottom:8px}
+  .prot__card .prot__detail{display:none}
+  .prot__card .btn{min-height:38px;font-size:12px;padding:0 14px}
+  .prot__close{top:8px;right:8px;width:30px;height:30px;font-size:18px}
+  .prot__num{font-size:9px}
+}
+@media (max-width:760px){.story__hud-row{top:0;bottom:auto}}

@@ -135,7 +135,8 @@ export class CarStage {
   constructor(canvas, { mobile = false, reduced = false, fov = 30, exposure = 1 } = {}) {
     this.canvas = canvas; this.mobile = mobile; this.reduced = reduced;
     const r = this.renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance' });
-    this.pr = Math.min(devicePixelRatio || 1, mobile ? 1.5 : 1.75);
+    this.pr = Math.min(devicePixelRatio || 1, mobile ? 2 : 1.75);
+    this.prMin = mobile ? 1.25 : .75;
     r.setPixelRatio(this.pr);
     r.toneMapping = THREE.ACESFilmicToneMapping; r.toneMappingExposure = exposure;
     r.shadowMap.enabled = !mobile; r.shadowMap.type = THREE.PCFSoftShadowMap;
@@ -303,8 +304,8 @@ export class CarStage {
     }
     this.renderer.render(this.scene, this.camera);
     // адаптивное качество: если кадр дольше ~45 мс, понижаем разрешение
-    if (dt > .045 && dt < 1) this.slow++; else this.slow = Math.max(0, this.slow - 1);
-    if (this.slow > 24 && this.pr > .75) { this.pr *= .85; this.slow = 0; this.resize(); }
+    if (dt > .055 && dt < 1) this.slow++; else this.slow = Math.max(0, this.slow - 1);
+    if (this.slow > 40 && this.pr > this.prMin) { this.pr = Math.max(this.prMin, this.pr * .88); this.slow = 0; this.resize(); }
   }
 
   /* Геометрия зоны в мировых координатах: центр, нормаль наружу, точка для метки, размер. */
