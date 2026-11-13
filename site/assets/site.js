@@ -281,7 +281,7 @@ function calcMessage(s) {
 
 function renderCalc() {
   const s = calcState();
-  $$('.topview .zone', calc).forEach(g => {
+  $$('.topview [data-zone]', calc).forEach(g => {
     const on = s.zones.includes(g.dataset.zone);
     g.classList.toggle('is-on', on);
     g.classList.toggle('is-dark', on && ((g.dataset.zone === 'front' && s.ff <= 15) || (g.dataset.zone === 'rear' && s.fr <= 15)));
@@ -307,12 +307,12 @@ function renderCalc() {
 
 // Подсветка зоны: схема ↔ список ↔ строки итога
 function calcHighlight(id) {
-  $$('.topview .zone', calc).forEach(g => g.classList.toggle('is-hl', g.dataset.zone === id));
+  $$('.topview [data-zone]', calc).forEach(g => g.classList.toggle('is-hl', g.dataset.zone === id));
   $$('.zrow', calc).forEach(r => r.classList.toggle('is-hl', $('input', r).value === id));
   $$('#calc-lines li', calc).forEach(li => li.classList.toggle('is-hl', li.dataset.zone === id));
 }
 const zoneOf = el => {
-  const z = el.closest('.zone, li[data-zone]');
+  const z = el.closest('.zone, .tag, li[data-zone]');
   if (z) return z.dataset.zone;
   const r = el.closest('.zrow');
   return r ? $('input', r).value : null;
@@ -324,7 +324,7 @@ if (calc) {
   calc.addEventListener('pointerleave', () => calcHighlight(null));
   calc.addEventListener('focusin', e => calcHighlight(zoneOf(e.target)));
   calc.addEventListener('submit', e => e.preventDefault());
-  $$('.topview .zone', calc).forEach(g => g.addEventListener('click', () => {
+  $$('.topview [data-zone]', calc).forEach(g => g.addEventListener('click', () => {
     const i = zoneInput(g.dataset.zone); i.checked = !i.checked; renderCalc(); pulseZone(g.dataset.zone);
   }));
   $('#calc-copy').addEventListener('click', async e => {
