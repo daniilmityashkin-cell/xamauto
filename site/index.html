@@ -28,6 +28,7 @@
 <link rel="preload" href="/assets/fonts/manrope-cyr.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" as="image" href="/assets/img/hero-900.webp" imagesrcset="/assets/img/hero-900.webp 900w, /assets/img/hero-1600.webp 1600w" imagesizes="100vw" fetchpriority="high">
 <link rel="stylesheet" href="/assets/site.css">
+<link rel="modulepreload" href="/assets/vendor/three/three.module.min.js">
 
 <script type="application/ld+json">
 {
@@ -99,6 +100,7 @@
 <script src="/assets/xam-protection.js" defer></script>
 <script src="/assets/bg.js" defer></script>
 <script src="/assets/site.js" defer></script>
+<script src="/assets/story.js" type="module"></script>
 </head>
 <body>
 <a class="skip" href="#main">К содержанию</a>
@@ -179,6 +181,74 @@
     </ul>
   </div>
 </div>
+
+<!-- ============ 3D-ИСТОРИЯ ============ -->
+<section class="story" id="story" aria-label="Что и как тонируем: по зонам">
+  <div class="story__sticky">
+    <canvas class="story__canvas" aria-hidden="true"></canvas>
+    <div class="story__poster" aria-hidden="true"><span class="mono">ЗАГРУЖАЕМ 3D…</span></div>
+    <div class="story__shade" aria-hidden="true"></div>
+    <div class="story__hud mono" aria-hidden="true">
+      <span><b data-hud-n>00</b> / 05</span>
+      <i><em data-hud-bar></em></i>
+      <span>ЛИСТАЙ ↓</span>
+    </div>
+    <p class="story__credit mono">3D: Car Concept, Eric Chadwick / DGG, CC BY 4.0</p>
+  </div>
+  <div class="story__steps">
+    <article class="chapter is-active">
+      <div class="chapter__card">
+        <p class="eyebrow mono">[ 00 / ЗОНЫ ]</p>
+        <h2 class="chapter__title">У каждого стекла свои правила</h2>
+        <p>Листай — покажем, что и как тонируем и где проходит граница закона.</p>
+        <p class="spec mono">4 ЗОНЫ · 5 БРЕНДОВ ПЛЁНОК · ГАРАНТИЯ 1 ГОД</p>
+      </div>
+    </article>
+    <article class="chapter chapter--r">
+      <div class="chapter__card">
+        <p class="eyebrow mono">[ 01 / ПЕРЕДНИЕ БОКОВЫЕ ]</p>
+        <h2 class="chapter__title">Только светлая атермалка</h2>
+        <p>По ТР ТС 018/2011 итог «стекло + плёнка» — не меньше 70%. Ставим светлую атермальную плёнку: салон меньше греется, а к стеклу не придраться.</p>
+        <p class="spec mono">ИТОГ ≥ 70% · ULTRAVISION · СПЕКТРОЛ · ОТ 4 000 ₽</p>
+      </div>
+    </article>
+    <article class="chapter">
+      <div class="chapter__card">
+        <p class="eyebrow mono">[ 02 / ЗАДНЯЯ ПОЛУСФЕРА ]</p>
+        <h2 class="chapter__title">Хоть 5% — и это законно</h2>
+        <p>Задние боковые и заднее стекло можно тонировать любой плёнкой, если у машины есть оба наружных зеркала. Приватность днём, а ночью сзади ничего не слепит.</p>
+        <p class="spec mono">VLT 5–35% · СУПРИМ · LLUMAR · NDFOS · ОТ 5 000 ₽</p>
+      </div>
+    </article>
+    <article class="chapter chapter--r">
+      <div class="chapter__card">
+        <p class="eyebrow mono">[ 03 / ЛОБОВОЕ ]</p>
+        <h2 class="chapter__title">Атермалка или полоса 14 см</h2>
+        <p>На лобовое — только очень светлая атермальная плёнка или полоса до 140 мм по верхнему краю. Тёмное лобовое не клеим: это опасно и незаконно.</p>
+        <p class="spec mono">ИТОГ ≥ 70% · ПОЛОСА ≤ 140 ММ · ПО ЗАПРОСУ</p>
+      </div>
+    </article>
+    <article class="chapter">
+      <div class="chapter__card">
+        <p class="eyebrow mono">[ 04 / ФАРЫ ]</p>
+        <h2 class="chapter__title">Броня для оптики</h2>
+        <p>Прозрачная защитная плёнка бережёт фары от сколов песком и помутнения. Хочешь — затонируем.</p>
+        <p class="spec mono">ГЛИСС ПРО · СПЕКТРОЛ · ОТ 5 000 ₽</p>
+      </div>
+    </article>
+    <article class="chapter chapter--r">
+      <div class="chapter__card">
+        <p class="eyebrow mono">[ 05 / ПОЛНЫЙ КРУГ ]</p>
+        <h2 class="chapter__title">Полный круг — от 9 000 ₽</h2>
+        <p>Передние по ГОСТу, задние — как хочешь. Примерь процент на фото или посчитай свою машину.</p>
+        <div class="chapter__cta">
+          <a class="btn btn--accent" href="#tint" data-magnetic>Примерить плёнку</a>
+          <a class="btn btn--ghost" href="#calc">Посчитать</a>
+        </div>
+      </div>
+    </article>
+  </div>
+</section>
 
 <!-- ============ 01 · ВИЗУАЛИЗАТОР ============ -->
 <section class="sec sec--glass" id="tint" data-wipe>

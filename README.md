@@ -23,6 +23,7 @@ site/
 
 - **Визуализатор**: фото и полигоны стёкол задаются в `SCENE` в начале блока визуализатора в `site.js`. Затемнение считается по пикселям, блики сохраняются.
 - **Калькулятор**: цены в `PRICES`, наценки по классу авто в `CLASS_K` (сейчас 1 — заполните, если наценка есть).
+- **3D-история** (`#story`, `assets/story.js`): машина в тёмном боксе, на скролле камера облетает её по главам (передние → задние → лобовое → фары → итог), стёкла тонируются прямо в 3D. three.js лежит локально в `assets/vendor/three/` (MIT), модель — `assets/models/car.glb` (2,6 МБ, meshopt + WebP). Камера и тонировка задаются массивом `KEYS`, имена стёкол — `ZONES`. Чтобы поставить другую машину (например, купленную BMW M4 с коммерческой лицензией): сожмите её `npx gltf-transform optimize in.glb car.glb --texture-compress webp --texture-size 1024 --compress meshopt --join false --flatten false`, положите в `assets/models/` и впишите имена стеклянных узлов в `ZONES`.
 - **Живой фон**: `assets/bg.js` — WebGL-шейдер (дым, лучи, пыль), без библиотек; на телефоне 30 fps и низкое разрешение, при «уменьшить движение» — статичный кадр.
 - **Машина сверху в калькуляторе**: рендер 3D-модели [Car Concept](https://github.com/KhronosGroup/glTF-Sample-Assets/tree/main/Models/CarConcept) (Eric Chadwick / Darmstadt Graphics Group, CC BY 4.0), зоны вырезаны по реальным стёклам модели.
 - **Фото в визуализаторе**: Porsche 911 Targa, автор Dllu, [CC BY-SA 4.0](https://commons.wikimedia.org/wiki/File:Porsche_911_Targa_pink_dllu.jpg). Подпись с автором обязательна, она есть на картинке.
