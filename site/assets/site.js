@@ -1,4 +1,4 @@
-/* ХАМ AUTO — визуализатор тонировки, калькулятор, запись, фирменные движения.
+/* ХАМ AUTO - визуализатор тонировки, калькулятор, запись, фирменные движения.
    Весь текст страницы лежит в HTML; этот файл только оживляет его. */
 (() => {
 'use strict';
@@ -10,13 +10,8 @@ const finePointer = matchMedia('(hover: hover) and (pointer: fine)').matches;
 const rub = n => n.toLocaleString('ru-RU').replace(/ /g, ' ');
 const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
 
-/* ---------- Цены ----------
-   PRICES — из прайса на сайте («от»).
-   CLASS_K — коэффициенты по классу авто. Пока 1: студия не публикует наценку
-   по классам. Если она есть, поменяйте числа здесь, калькулятор пересчитает сам. */
+/* ---------- Цены (из прайса на сайте, «от») ---------- */
 const PRICES = { front: 4000, rear: 5000, lights: 5000, removal: 1000, windshield: null };
-const CLASS_K = { small: 1, cross: 1, suv: 1 };
-const CLASS_NAME = { small: 'Седан / хэтчбек', cross: 'Кроссовер / универсал', suv: 'Внедорожник / минивэн' };
 const ZONE_NAME = { front: 'Передние боковые', rear: 'Задняя полусфера', windshield: 'Лобовое', lights: 'Плёнка на фары', removal: 'Снятие старой плёнки' };
 const TG_USER = 'xamautoufa';
 
@@ -40,16 +35,8 @@ function flash(btn, msg) {
 /* ================= КАЛЬКУЛЯТОР ================= */
 const calc = $('#calc-form');
 const zoneInput = z => $(`input[name="zone"][value="${z}"]`, calc);
-const val = name => $(`input[name="${name}"]:checked`, calc)?.value;
 
 function setZone(z, on) { const i = zoneInput(z); if (i) i.checked = on; }
-function pickNearest(name, target) {
-  const inputs = $$(`input[name="${name}"]`, calc);
-  let best = inputs[0];
-  inputs.forEach(i => { if (Math.abs(+i.value - target) < Math.abs(+best.value - target)) best = i; });
-  best.checked = true;
-}
-
 // короткая вспышка зоны на схеме при нажатии
 function pulseZone(id) {
   if (reduced) return;
@@ -58,58 +45,45 @@ function pulseZone(id) {
   g.classList.remove('is-pulse'); void g.getBoundingClientRect(); g.classList.add('is-pulse');
 }
 
-// Примерка (viz3d.js) → калькулятор: подставляем выбранную плёнку
+// Примерка (viz3d.js) → калькулятор: переносим отмеченные зоны
 document.addEventListener('xam-tint-to-calc', e => {
   const d = e.detail || {};
-  pickNearest('ff', d.front); pickNearest('fr', d.rear);
-  setZone('front', true); setZone('rear', true);
-  if (d.windshield < 85) setZone('windshield', true);
+  setZone('front', d.front < 90); setZone('rear', d.rear < 90); setZone('windshield', d.windshield < 90);
+  if (!$$('input[name="zone"]:checked', calc).length) { setZone('front', true); setZone('rear', true); }
   renderCalc();
 });
 
+// Цена зависит только от выбранных зон. Класс авто мастер обсуждает лично.
 function calcState() {
-  const cls = val('cls'), k = CLASS_K[cls] || 1;
   const zones = $$('input[name="zone"]:checked', calc).map(i => i.value);
-  const ff = +val('ff'), fr = +val('fr'), fl = val('fl');
-  const lines = [];
-  let sum = 0;
+  const lines = []; let sum = 0, quote = false;
   zones.forEach(z => {
     const p = PRICES[z];
-    let film = '';
-    if (z === 'front') film = ` · плёнка ${ff}%${ff >= 70 ? ' атермальная' : ''}`;
-    if (z === 'rear') film = ` · плёнка ${fr}%${fr >= 70 ? ' атермальная' : ''}`;
-    if (z === 'lights') film = fl === 'tint' ? ' · тонированная' : ' · прозрачная';
-    if (p) sum += Math.round(p * k / 100) * 100;
-    lines.push({ zone: z, name: ZONE_NAME[z] + film, price: p ? 'от ' + rub(Math.round(p * k / 100) * 100) + ' ₽' : 'по запросу' });
+    if (p) sum += p; else quote = true;
+    lines.push({ zone: z, name: ZONE_NAME[z], price: p ? 'от ' + rub(p) + ' ₽' : 'по запросу' });
   });
-  const tint = zones.includes('front') && zones.includes('rear');
+  const full = zones.includes('front') && zones.includes('rear');
   let pack = '';
   if (!zones.length) pack = 'ВЫБЕРИ ЗОНЫ НА СХЕМЕ';
-  else if (tint) pack = 'ПОЛНЫЙ КРУГ' + (zones.length > 2 ? ' + ДОП. ЗОНЫ' : '');
+  else if (full) pack = 'ПОЛНЫЙ КРУГ' + (zones.length > 2 ? ' + ДОП. ЗОНЫ' : '');
   else pack = zones.map(z => ZONE_NAME[z].toUpperCase()).join(' + ');
-  return { cls, zones, ff, fr, fl, lines, sum, pack, onlyQuote: zones.length > 0 && sum === 0 };
+  return { zones, lines, sum, quote, pack };
 }
 
 function calcMessage(s) {
-  const out = ['Здравствуйте! Расчёт с сайта:', 'Авто: ' + CLASS_NAME[s.cls]];
-  s.lines.forEach(l => out.push(`— ${l.name} — ${l.price}`));
-  if (s.sum) out.push(`Итого: от ${rub(s.sum)} ₽`);
-  out.push('Хочу записаться. Когда есть время?');
+  const out = ['Здравствуйте! Расчёт с сайта:'];
+  s.lines.forEach(l => out.push(`- ${l.name}: ${l.price}`));
+  if (s.sum) out.push(`Итого: от ${rub(s.sum)} ₽${s.quote ? ' (+ лобовое по запросу)' : ''}`);
+  out.push('Класс авто и доплату обсудим лично. Хочу записаться, когда есть время?');
   return out.join('\n');
 }
 
 function renderCalc() {
   const s = calcState();
-  $$('.topview [data-zone]', calc).forEach(g => {
-    const on = s.zones.includes(g.dataset.zone);
-    g.classList.toggle('is-on', on);
-    g.classList.toggle('is-dark', on && ((g.dataset.zone === 'front' && s.ff <= 15) || (g.dataset.zone === 'rear' && s.fr <= 15)));
-  });
-  $('#film-front').hidden = !s.zones.includes('front');
-  $('#film-rear').hidden = !s.zones.includes('rear');
-  $('#film-lights').hidden = !s.zones.includes('lights');
+  $$('.topview [data-zone]', calc).forEach(g => g.classList.toggle('is-on', s.zones.includes(g.dataset.zone)));
   $('#calc-pack').textContent = s.pack;
-  $('#calc-sum').textContent = s.sum ? rub(s.sum) : (s.onlyQuote ? '—' : '0');
+  $('#calc-sum').textContent = s.sum ? rub(s.sum) : (s.quote ? 'по запросу' : '0');
+  $('.total__sum', calc).classList.toggle('is-text', !s.sum && s.quote);
   $('#calc-lines').replaceChildren(...s.lines.map(l => {
     const li = document.createElement('li'); li.dataset.zone = l.zone;
     const a = document.createElement('span'); a.textContent = l.name;
@@ -229,7 +203,7 @@ if (!reduced && 'IntersectionObserver' in window) {
   };
   if (counters.length) runCounters();
 
-  // блик: на тач-устройствах — при появлении карточки на экране
+  // блик: на тач-устройствах - при появлении карточки на экране
   if (!finePointer) {
     const gio = new IntersectionObserver(entries => entries.forEach(en => {
       if (!en.isIntersecting) return;

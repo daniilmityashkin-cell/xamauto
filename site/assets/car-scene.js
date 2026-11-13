@@ -1,11 +1,11 @@
 /* Общий движок 3D-сцены: Toyota Camry 2020 в студии.
-   — студийный свет из больших софтбоксов (карта окружения собирается из них же,
-     поэтому отражения на лаке — это настоящие полосы света);
-   — стёкла и зоны оклейки — отдельная геометрия модели (см. build-camry.mjs),
+   - студийный свет из больших софтбоксов (карта окружения собирается из них же,
+     поэтому отражения на лаке - это настоящие полосы света);
+   - стёкла и зоны оклейки - отдельная геометрия модели (см. build-camry.mjs),
      никаких боксов по координатам;
-   — плёнка = физическая модель: затемнение того, что видно сквозь стекло, при полных
+   - плёнка = физическая модель: затемнение того, что видно сквозь стекло, при полных
      отражениях (кастомный блендинг ONE / ONE_MINUS_SRC_ALPHA);
-   — подсветка зон — слой поверх той же геометрии с мягким появлением и затуханием. */
+   - подсветка зон - слой поверх той же геометрии с мягким появлением и затуханием. */
 import * as THREE from './vendor/three/three.module.min.js';
 import { GLTFLoader } from './vendor/three/GLTFLoader.js';
 import { MeshoptDecoder } from './vendor/three/meshopt_decoder.module.js';
@@ -25,9 +25,11 @@ export const ZONE_NODES = {
   roof: ['zone_roof'],
   pillars: ['zone_pillars_L', 'zone_pillars_R'],
   handles: ['zone_handles_L', 'zone_handles_R'],
-  sills: ['zone_sills_L', 'zone_sills_R']
+  sills: ['zone_sills_L', 'zone_sills_R'],
+  loading: ['zone_loading']
 };
 export const TINT_ZONES = ['windshield', 'front', 'rear'];
+const INTERIOR_GLOW = .04, INTERIOR_LIFT = 2.1;
 
 export const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
 
@@ -160,7 +162,7 @@ export class CarStage {
     // стены-циклорама: вертикальные световые линии дают глубину и параллакс за машиной
     const wall = new THREE.Mesh(new THREE.CylinderGeometry(13, 13, 9, 72, 1, true), new THREE.MeshBasicMaterial({ map: wallTexture(), side: THREE.BackSide, fog: false }));
     wall.position.y = 3.6; s.add(wall);
-    // пол: глянцевый, полупрозрачный — сквозь него видно отражение машины
+    // пол: глянцевый, полупрозрачный - сквозь него видно отражение машины
     const floorMat = new THREE.MeshStandardMaterial({ color: 0x0a0b0d, roughness: .3, metalness: .15, envMapIntensity: .2, transparent: !this.mobile, alphaMap: this.mobile ? null : floorFadeTexture() });
     const floor = new THREE.Mesh(new THREE.CircleGeometry(13, 96), floorMat);
     floor.rotation.x = -Math.PI / 2; floor.renderOrder = 1; s.add(floor);
@@ -193,9 +195,20 @@ export class CarStage {
     car.traverse(o => {
       if (!o.isMesh) return;
       this.parts[o.name] = o;
+      const mm = Array.isArray(o.material) ? o.material[0] : o.material;
+      if (mm && mm.name === 'metal_white') {                                      // номерной знак: матовый белый пластик, а не зеркало
+        const pm = mm.clone(); pm.metalness = 0; pm.roughness = .42; pm.envMapIntensity = .7; pm.emissive = new THREE.Color(.5, .5, .5); pm.emissiveMap = pm.map; pm.emissiveIntensity = .22;
+        pm.map.anisotropy = maxAniso; o.material = pm; o.castShadow = o.receiveShadow = true; return;
+      }
       const n = o.name, mats = Array.isArray(o.material) ? o.material : [o.material];
       mats.forEach(m => { for (const k of ['map', 'normalMap', 'roughnessMap', 'metalnessMap', 'aoMap', 'emissiveMap']) if (m[k]) m[k].anisotropy = maxAniso; if (m.envMapIntensity !== undefined) m.envMapIntensity = .95; });
       if (n.startsWith('zone_')) { o.visible = false; return; }                  // только геометрия для подсветки
+      if (n === 'interior') {                                                    // салон: запечённая в модель тень слишком тёмная, поэтому убираем её и слегка подсвечиваем,
+        const m = (Array.isArray(o.material) ? o.material[0] : o.material).clone();   // чтобы салон читался сквозь светлую плёнку
+        m.aoMap = null; m.color = new THREE.Color(INTERIOR_LIFT, INTERIOR_LIFT, INTERIOR_LIFT);
+        m.emissive = new THREE.Color(INTERIOR_GLOW, INTERIOR_GLOW, INTERIOR_GLOW * 1.02); m.roughness = Math.max(m.roughness, .7);
+        m.envMapIntensity = 1.2; o.material = m; o.castShadow = false; o.receiveShadow = false; o.renderOrder = 2; return;
+      }
       if (n === 'Paint_Color_BD') { o.material = paint; o.castShadow = o.receiveShadow = true; return; }
       const g = glassOf(n);
       if (g) { o.material = this.glass[g]; o.renderOrder = 6; return; }
@@ -229,7 +242,7 @@ export class CarStage {
   _glassMaterial() {
     const m = new THREE.MeshPhysicalMaterial({
       color: 0x020203, metalness: 0, roughness: .035, transparent: true, opacity: .1, side: THREE.DoubleSide, depthWrite: false,
-      envMapIntensity: .95, clearcoat: 1, clearcoatRoughness: .02, specularIntensity: 1,
+      envMapIntensity: .5, clearcoat: .25, clearcoatRoughness: .02, specularIntensity: .75,
       blending: THREE.CustomBlending, blendSrc: THREE.OneFactor, blendDst: THREE.OneMinusSrcAlphaFactor, blendEquation: THREE.AddEquation
     });
     m.forceSinglePass = true;       // двусторонняя сетка рисуется за один проход: без двойного затемнения и мерцания

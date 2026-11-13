@@ -14,42 +14,47 @@ const resetBtn = root.querySelector('.prot__reset');
 const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const mobile = matchMedia('(max-width: 760px), (pointer: coarse)').matches;
 
-// dir — откуда смотрим (относительно центра детали), dist — расстояние в метрах
+// dir - откуда смотрим (относительно центра детали), dist - расстояние в метрах
 const ZONES = [
   { id: 'hood', name: 'Капот', dir: [.55, .72, .7], dist: 3.7,
-    desc: 'Защитная оклейка капота снижает риск сколов от камней и песка — именно капот принимает основной удар на трассе.',
-    detail: 'Полная или частичная оклейка (передняя кромка 30–40 см) — состав согласуем под автомобиль.' },
+    desc: 'Защитная оклейка капота снижает риск сколов от камней и песка - именно капот принимает основной удар на трассе.',
+    detail: 'Полная или частичная оклейка (передняя кромка 30-40 см) - состав согласуем под автомобиль.' },
   { id: 'bumper', name: 'Передний бампер', dir: [.55, .22, 1], dist: 3.6,
-    desc: 'Плёнка на выбранных участках переднего бампера — от сколов, царапин и следов парковки.',
+    desc: 'Плёнка на выбранных участках переднего бампера - от сколов, царапин и следов парковки.',
     detail: 'Стоимость зависит от формы бампера, материала и состава работ.' },
   { id: 'mirrors', name: 'Зеркала', dir: [1, .22, .75], dist: 1.9,
     desc: 'Оклейка корпусов наружных зеркал от мелких повреждений и царапин.',
     detail: 'Возможность подворота краёв уточняется по конструкции корпуса.' },
   { id: 'lights', name: 'Фары', dir: [.75, .25, 1], dist: 2.4,
-    desc: 'Прозрачная защитная оклейка оптики — от сколов, песка и помутнения.',
+    desc: 'Прозрачная защитная оклейка оптики - от сколов, песка и помутнения.',
     detail: 'Материал и состав работ подбираются под конкретную фару.' },
   { id: 'fenders', name: 'Передние крылья', dir: [1, .28, .55], dist: 3.3,
-    desc: 'Защита передних крыльев за колёсными арками — туда летит песок и щебень из-под колёс.',
+    desc: 'Защита передних крыльев за колёсными арками - туда летит песок и щебень из-под колёс.',
     detail: 'Площадь оклейки и обработка краёв согласуются до установки.' },
   { id: 'roof', name: 'Полоса на крышу', dir: [.45, .9, .55], dist: 3.2,
-    desc: 'Полоса по передней кромке крыши — защищает от сколов над лобовым стеклом.',
+    desc: 'Полоса по передней кромке крыши - защищает от сколов над лобовым стеклом.',
     detail: 'Ширину полосы и состав оклейки согласуем по модели автомобиля.' },
   { id: 'pillars', name: 'Стойки', dir: [1, .42, .6], dist: 3.0,
-    desc: 'Оклейка передних стоек кузова — там часто появляются сколы и потёртости.',
+    desc: 'Оклейка передних стоек кузова - там часто появляются сколы и потёртости.',
     detail: 'Уточним, какие стойки и поверхности входят в услугу.' },
   { id: 'handles', name: 'Под ручками', dir: [1, .16, .22], dist: 2.9,
-    desc: 'Зоны под дверными ручками — от царапин ногтями, ключами и кольцами.',
+    desc: 'Зоны под дверными ручками - от царапин ногтями, ключами и кольцами.',
     detail: 'Количество ручек и возможность оклейки зависят от конструкции дверей.' },
   { id: 'sills', name: 'Пороги', dir: [1, .12, .3], dist: 3.8,
-    desc: 'Пороги — от потёртостей обувью и мелких царапин при посадке.',
-    detail: 'Наружные и внутренние участки — разные зоны, состав уточним при расчёте.' }
+    desc: 'Пороги - от потёртостей обувью и мелких царапин при посадке.',
+    detail: 'Наружные и внутренние участки - разные зоны, состав уточним при расчёте.' },
+  { id: 'loading', name: 'Зона погрузки', dir: [-.5, .26, -1], dist: 3.0,
+    desc: 'Верхняя кромка заднего бампера под крышкой багажника. На неё ставят сумки и коробки при погрузке, поэтому здесь чаще всего появляются царапины и потёртости.',
+    detail: 'Оклейка кромки сохраняет бампер чистым при каждой загрузке багажника. Состав уточним по автомобилю.' }
 ];
 const HOME = { pos: new THREE.Vector3(5.8, 2.1, 6.1), look: new THREE.Vector3(0, .6, .1) };
 
 const stage = new CarStage(canvas, { mobile, reduced, fov: 30 });
 const rig = new CameraRig(stage.camera);
 rig.set(HOME.pos, HOME.look);
-let ready = false, visible = false, raf = 0, last = 0, active = null, hover = null;
+let ready = false, visible = false, raf = 0, last = 0, active = null, hover = null, hovering = false, homeAngle = 0;
+const Y = new THREE.Vector3(0, 1, 0);
+const homePos = a => HOME.pos.clone().sub(HOME.look).applyAxisAngle(Y, a).add(HOME.look);
 const dots = [];
 const v = new THREE.Vector3();
 
@@ -82,7 +87,7 @@ function select(id, fromList) {
   rig.flyTo(vw.pos, vw.look, performance.now(), reduced ? 1 : 1300);
   stage.setHighlight(z.id);
   const i = ZONES.indexOf(z);
-  root.querySelector('#prot-num').textContent = `${String(i + 1).padStart(2, '0')} / 09`;
+  root.querySelector('#prot-num').textContent = `${String(i + 1).padStart(2, '0')} / ${String(ZONES.length).padStart(2, '0')}`;
   root.querySelector('#prot-title').textContent = z.name;
   root.querySelector('#prot-desc').textContent = z.desc;
   root.querySelector('#prot-detail').textContent = z.detail;
@@ -94,7 +99,7 @@ function select(id, fromList) {
 }
 function reset(focus) {
   const prev = active; active = null;
-  rig.flyTo(HOME.pos, HOME.look, performance.now(), reduced ? 1 : 1300); stage.setHighlight(null);
+  rig.flyTo(homePos(homeAngle), HOME.look, performance.now(), reduced ? 1 : 1300); stage.setHighlight(null);
   card.hidden = true; resetBtn.hidden = true; stage3.classList.remove('is-zoomed');
   dots.forEach(d => d.setAttribute('aria-expanded', 'false'));
   root.querySelectorAll('.prot__list button').forEach(b => b.setAttribute('aria-pressed', 'false'));
@@ -115,10 +120,9 @@ function frame(now) {
   if (!ready || !visible) return;
   const dt = Math.min(.05, (now - last) / 1000 || .016); last = now;
   const moving = rig.update(now);
-  if (!active && !moving && !reduced) {                  // медленный облёт в режиме обзора
-    const a = Math.sin(now / 5200) * .16;
-    const o = HOME.pos.clone().sub(HOME.look).applyAxisAngle(new THREE.Vector3(0, 1, 0), a);
-    rig.pos.copy(HOME.look).add(o); rig._apply();
+  if (!active && !moving && !reduced) {                  // медленный облёт: показывает все точки; стоит на месте, пока курсор над сценой
+    if (!hovering) homeAngle += dt * .16;
+    rig.pos.copy(homePos(homeAngle)); rig._apply();
   }
   stage.render(now, dt);
   // метки: проекция якорей на зоны; прячем те, что смотрят от камеры
@@ -134,3 +138,6 @@ function kick() { if (!raf && visible && ready) { last = performance.now(); raf 
 new IntersectionObserver(([e]) => { visible = e.isIntersecting; if (visible) kick(); else { cancelAnimationFrame(raf); raf = 0; } }, { rootMargin: '120px' }).observe(stage3);
 document.addEventListener('visibilitychange', () => { if (document.hidden) { cancelAnimationFrame(raf); raf = 0; } else kick(); });
 new ResizeObserver(() => { if (ready) { stage.resize(); if (active) { const vw = viewFor(active); rig.set(vw.pos, vw.look); } } }).observe(stage3);
+
+stage3.addEventListener('pointerenter', () => { hovering = true; });
+stage3.addEventListener('pointerleave', () => { hovering = false; });

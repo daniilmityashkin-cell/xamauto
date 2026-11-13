@@ -1,6 +1,6 @@
 /* Скролл-история: Camry в студии. Камера плывёт по сплайну между ракурсами глав
    (мягкий разгон и торможение, горизонт не наклоняется), стёкла тонируются прямо
-   на модели, зона главы мягко подсвечивается. Положение камеры — функция только
+   на модели, зона главы мягко подсвечивается. Положение камеры - функция только
    прогресса прокрутки, поэтому вперёд и назад всё выглядит одинаково. */
 import { CarStage, THREE, Damper, clamp } from './car-scene.js';
 
@@ -14,7 +14,7 @@ const chapters = [...section.querySelectorAll('.chapter')];
 const hudN = section.querySelector('[data-hud-n]');
 const hudBar = section.querySelector('[data-hud-bar]');
 
-// pos/look — метры (перед машины = +Z, правый борт = +X); vlt — светопропускание плёнки по зонам
+// pos/look - метры (перед машины = +Z, правый борт = +X); vlt - светопропускание плёнки по зонам
 const KEYS = [
   { pos: [6.9, 1.55, 6.7], look: [0, .6, .1], side: 1, focus: null,         vlt: { front: .92, rear: .92, windshield: .92 } },
   { pos: [4.5, 1.3, 1.9], look: [.8, 1.0, .35], side: -1, focus: 'front',    vlt: { front: .7, rear: .92, windshield: .92 } },
