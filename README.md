@@ -11,6 +11,7 @@
 ```
 site/
   index.html            — вся страница
+  privacy.html, consent.html - Политика обработки ПДн и отдельное согласие (152-ФЗ). Поля, выделенные жёлтым [в скобках], заполнить реквизитами оператора.
   privacy.html          — что отправляет форма
   robots.txt, sitemap.xml, _headers (заголовки безопасности и кэш для Cloudflare Pages)
   assets/site.css       — стиль: графит + зерно, один акцент (янтарь), Unbounded / Manrope / JetBrains Mono

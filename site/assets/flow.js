@@ -94,10 +94,4 @@ if (story && finePointer) {
   });
 }
 
-// касание: главы «примагничиваются», пока история на экране
-if (story && !finePointer && 'IntersectionObserver' in window) {
-  new IntersectionObserver(([en]) => {
-    document.documentElement.style.scrollSnapType = en.isIntersecting ? 'y proximity' : '';
-  }, { threshold: .01 }).observe(story);
-}
 })();

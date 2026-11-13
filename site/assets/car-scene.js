@@ -29,7 +29,7 @@ export const ZONE_NODES = {
   loading: ['zone_loading']
 };
 export const TINT_ZONES = ['windshield', 'front', 'rear'];
-const INTERIOR_LIFT = 2.4, INTERIOR_AO = 1, INTERIOR_FILL = .55, INTERIOR_KEY = .9;
+const INTERIOR_LIFT = 3.6, INTERIOR_AO = 1, INTERIOR_FILL = 1.7, INTERIOR_KEY = 2.6;
 
 export const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
 
@@ -206,6 +206,7 @@ export class CarStage {
       if (n === 'interior') {                                                    // салон: своё мягкое освещение «изнутри» по нормалям + запечённые тени и текстура кожи -
         const m = (Array.isArray(o.material) ? o.material[0] : o.material).clone();   // сиденья, торпедо и обшивка читаются объёмными, а не силуэтом
         m.color = new THREE.Color(INTERIOR_LIFT, INTERIOR_LIFT, INTERIOR_LIFT); m.aoMapIntensity = INTERIOR_AO; m.envMapIntensity = 1.6;
+        m.metalness = 0; m.metalnessMap = null; m.roughness = .75;                // в исходнике салон помечен металлом - из-за этого он был чёрным
         m.onBeforeCompile = sh => {
           sh.fragmentShader = sh.fragmentShader.replace('#include <aomap_fragment>', `#include <aomap_fragment>
             {
@@ -255,8 +256,7 @@ export class CarStage {
   _glassMaterial() {
     const m = new THREE.MeshPhysicalMaterial({
       color: 0x020203, metalness: 0, roughness: .035, transparent: true, opacity: .1, side: THREE.DoubleSide, depthWrite: false,
-      envMapIntensity: .5, clearcoat: .25, clearcoatRoughness: .02, specularIntensity: .75,
-      blending: THREE.CustomBlending, blendSrc: THREE.OneFactor, blendDst: THREE.OneMinusSrcAlphaFactor, blendEquation: THREE.AddEquation
+      envMapIntensity: .8, clearcoat: .25, clearcoatRoughness: .02, specularIntensity: .75,
     });
     m.forceSinglePass = true;       // двусторонняя сетка рисуется за один проход: без двойного затемнения и мерцания
     const split = this.split, resX = this.resX, base = this.baseAlpha;
@@ -273,7 +273,7 @@ export class CarStage {
     this.tintTarget[zone] = clamp(v, .03, .97);
     if (immediate) { this.tint[zone] = this.tintTarget[zone]; this.tintDamp[zone].snap(this.tint[zone]); this._applyTint(zone); }
   }
-  _applyTint(zone) { if (this.glass) this.glass[zone].opacity = clamp(1 - this.tint[zone], .06, .97); }
+  _applyTint(zone) { if (this.glass) this.glass[zone].opacity = clamp(1 - Math.pow(this.tint[zone], 1.5), .05, .98); }   // чем светлее плёнка, тем точнее заметна разница
   setSplit(frac) { this.split.value = frac; }
   setHighlight(zone) { for (const [z, h] of Object.entries(this.hl)) h.target = z === zone ? 1 : 0; }
 

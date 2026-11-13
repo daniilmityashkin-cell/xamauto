@@ -27,7 +27,6 @@ const inputs = Object.fromEntries(ZONES.map(z => [z, $('#vz-' + z)]));
 const outs = Object.fromEntries(ZONES.map(z => [z, $('#vz-' + z + '-out')]));
 const specs = Object.fromEntries(ZONES.map(z => [z, $('#vz-' + z + '-spec')]));
 const verdict = $('#viz-verdict');
-const cmpBox = $('.cmp'), cmpRange = $('.cmp__range'), cmpLine = $('.cmp__line'), cmpBtn = $('#viz-compare');
 
 // ---- состояние из ссылки: ?ws=90&front=35&rear=5 ----
 const q = new URLSearchParams(location.search);
@@ -60,7 +59,7 @@ const rig = new CameraRig(stage.camera);
 let ready = false, visible = false, raf = 0, last = 0, view = 'three';
 // на узком кадре отодвигаем камеру, чтобы машина целиком помещалась
 const framed = name => {
-  const v = VIEWS[name], k = clamp(1.55 / Math.max(.5, stage.W / stage.H || 1.6), 1, 2.1) * (stage.W >= 1000 ? 1.32 : 1);
+  const v = VIEWS[name], k = stage.W >= 1000 ? clamp(1.55 / Math.max(.5, stage.W / stage.H || 1.6), 1, 2.1) * 1.32 : clamp(1.55 / Math.max(.5, stage.W / stage.H || 1), 1.15, 1.9);
   return { look: v.look, pos: v.look.clone().add(v.pos.clone().sub(v.look).multiplyScalar(k)) };
 };
 
@@ -97,13 +96,6 @@ $$('[data-preset]').forEach(b => b.addEventListener('click', () => {
   const p = PRESETS[b.dataset.preset]; ZONES.forEach(z => { inputs[z].value = p[z]; stage.setTint(z, p[z] / 100); });
   paintUI(); kick();
 }));
-function setCompare(on) {
-  cmpBox.hidden = !on; cmpBtn.setAttribute('aria-pressed', String(on));
-  stage.setSplit(on ? +cmpRange.value / 100 : -1); cmpLine.style.left = cmpRange.value + '%'; kick();
-}
-cmpBtn.addEventListener('click', () => setCompare(cmpBox.hidden));
-cmpRange.addEventListener('input', () => { stage.setSplit(+cmpRange.value / 100); cmpLine.style.left = cmpRange.value + '%'; kick(); });
-
 $('#viz-to-calc').addEventListener('click', () => document.dispatchEvent(new CustomEvent('xam-tint-to-calc', { detail: values() })));
 $('#viz-share').addEventListener('click', async e => {
   const v = values(), url = `${location.origin}${location.pathname}?ws=${v.windshield}&front=${v.front}&rear=${v.rear}#tint`;

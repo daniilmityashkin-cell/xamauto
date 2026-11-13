@@ -155,6 +155,12 @@ if (form) {
   form.addEventListener('submit', async e => {
     e.preventDefault();
     if (sending) return;
+    const consent = $('#booking-consent', form);
+    if (!consent.checked) {
+      consent.setAttribute('aria-invalid', 'true');
+      showError('Чтобы отправить заявку, подтвердите согласие на обработку персональных данных.');
+      consent.focus(); return;
+    }
     if (!window.XamBooking) { showError('Форма временно недоступна. Позвоните нам.'); return; }
     const data = {
       name: form.elements.name.value, phone: form.elements.phone.value, car: form.elements.car.value,
@@ -226,4 +232,16 @@ if (!reduced && 'IntersectionObserver' in window) {
     });
   }
 }
+})();
+
+/* ================= COOKIE ================= */
+(() => {
+  const box = document.getElementById('cookie'); if (!box) return;
+  let ok = false; try { ok = localStorage.getItem('xam-cookie-ok') === '1'; } catch (_) {}
+  if (ok) return;
+  box.hidden = false;
+  document.getElementById('cookie-ok').addEventListener('click', () => {
+    try { localStorage.setItem('xam-cookie-ok', '1'); } catch (_) {}
+    box.hidden = true;
+  });
 })();

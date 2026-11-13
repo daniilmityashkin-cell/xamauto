@@ -262,7 +262,7 @@
         <p class="eyebrow mono">[ 01 / ПРИМЕРКА ]</p>
         <h2 class="h2 reveal-lines"><span class="ln"><span>Примерь тонировку</span></span><span class="ln"><span>до записи</span></span></h2>
       </div>
-      <p class="sec__lead">Двигай ползунки - стёкла на 3D-модели темнеют в реальном времени. Меняй ракурс, сравнивай «до / после» и сразу переноси выбор в расчёт.</p>
+      <p class="sec__lead">Двигай ползунки - стёкла на 3D-модели темнеют в реальном времени. Меняй ракурс и сразу переноси выбор в расчёт.</p>
     </div>
 
     <div class="viz" id="viz">
@@ -271,12 +271,7 @@
           <canvas class="viz__canvas" role="img" aria-label="3D-модель Toyota Camry: стёкла темнеют по выбранной плёнке"></canvas>
           <div class="viz__poster" aria-hidden="true"><span class="mono">ЗАГРУЖАЕМ 3D…</span></div>
           <div class="viz__pins" aria-hidden="true"></div>
-          <div class="cmp" hidden>
-            <div class="cmp__line" aria-hidden="true"><span>↔</span></div>
-            <input class="cmp__range" type="range" min="3" max="97" value="50" aria-label="Граница сравнения «до / после»">
-            <span class="cmp__tag cmp__tag--l mono" aria-hidden="true">ДО</span><span class="cmp__tag cmp__tag--r mono" aria-hidden="true">ПОСЛЕ</span>
-          </div>
-        </div>
+</div>
         <div class="viz__views" role="group" aria-label="Ракурс">
           <button type="button" class="chip" data-view="three" aria-pressed="true">3/4</button>
           <button type="button" class="chip" data-view="side" aria-pressed="false">Сбоку</button>
@@ -321,7 +316,6 @@
             <button type="button" class="chip" data-preset="classic">Классика 35%</button>
             <button type="button" class="chip" data-preset="dark">Глухая 5%</button>
           </div>
-          <button class="btn btn--ghost btn--sm" type="button" id="viz-compare" aria-pressed="false">До / после</button>
         </div>
 
         <div class="verdict" id="viz-verdict" role="status" aria-live="polite">
@@ -671,9 +665,9 @@
             <label><input type="radio" name="service" value="Защита зон риска"><span>Защита зон риска</span></label>
           </div>
         </fieldset>
+        <label class="consent"><input type="checkbox" name="consent" id="booking-consent" required><span>Я даю <a href="/consent.html" target="_blank" rel="noopener">согласие на обработку персональных данных</a> и соглашаюсь с <a href="/privacy.html" target="_blank" rel="noopener">Политикой конфиденциальности</a></span></label>
         <button class="btn btn--accent btn--wide" type="submit">Записаться <span aria-hidden="true">→</span></button>
         <p class="bform__error" id="booking-error" role="alert" hidden></p>
-        <p class="note">Данные формы передаются студии для связи по заявке. <a href="/privacy.html">Что отправляется</a></p>
       </form>
       <div class="bform__done" id="booking-done" hidden tabindex="-1">
         <p class="bform__title">Заявка принята</p>
@@ -685,6 +679,10 @@
 </section>
 
 </main>
+<div class="cookie" id="cookie" role="dialog" aria-live="polite" aria-label="Уведомление о cookie" hidden>
+  <p>Сайт использует файлы cookie и технические данные браузера, чтобы работать корректно. Подробнее - в <a href="/privacy.html">Политике конфиденциальности</a>.</p>
+  <button type="button" class="btn btn--accent btn--sm" id="cookie-ok">Принять</button>
+</div>
 
 <nav class="secnav" id="secnav" aria-label="Переход по секциям">
   <button type="button" class="secnav__btn" data-dir="-1" aria-label="Предыдущая секция">↑</button>
@@ -701,7 +699,7 @@
       <a href="https://t.me/xamautoufa" target="_blank" rel="noopener">Telegram</a>
       <a href="https://2gis.ru/ufa/geo/70000001110885639" target="_blank" rel="noopener">2ГИС</a>
     </nav>
-    <p class="mono foot__copy">© 2026 XAM UFA AUTO · <a href="/privacy.html">Обработка заявки</a></p>
+    <p class="mono foot__copy">© 2026 XAM UFA AUTO · <a href="/privacy.html">Политика конфиденциальности</a> · <a href="/consent.html">Согласие на обработку ПДн</a></p>
   </div>
   <p class="wrap foot__meta">* Instagram принадлежит компании Meta, признанной экстремистской организацией и запрещённой в России.</p>
 </footer>
