@@ -49,23 +49,31 @@ function makeMesh(name, src, triStarts, material) {
   parent.addChild(node);
   return node;
 }
-// --- обрезка треугольников панели плоскостью z >= c (точный прямой край полосы) ---
-function clipMesh(name, src, triStarts, zCut, material) {
+// --- обрезка треугольников осевыми плоскостями (точный прямой край зоны) ---
+// planes: [{ a: 0|1|2 (x|y|z), min, max }] в метрах
+function clipMesh(name, src, triStarts, planes, material) {
   const P = src.getAttribute('POSITION').getArray(), N = src.getAttribute('NORMAL')?.getArray(), idx = src.getIndices().getArray();
   const pos = [], nrm = [], out = [];
   const push = (p, n) => { pos.push(...p); nrm.push(...n); return pos.length / 3 - 1; };
+  const lerp = (a, b, t) => ({ p: a.p.map((x, j) => x + (b.p[j] - x) * t), n: a.n.map((x, j) => x + (b.n[j] - x) * t) });
   for (const t of triStarts) {
-    const vs = [0,1,2].map(k => { const v = idx[t+k]; return { p: [P[3*v], P[3*v+1], P[3*v+2]], n: N ? [N[3*v], N[3*v+1], N[3*v+2]] : [0,1,0] }; });
-    const zc = zCut / S, inside = v => v.p[2] >= zc, poly = [];
-    for (let i = 0; i < 3; i++) {
-      const a = vs[i], b = vs[(i+1)%3];
-      if (inside(a)) poly.push(a);
-      if (inside(a) !== inside(b)) { const k = (zc - a.p[2]) / (b.p[2] - a.p[2]); poly.push({ p: a.p.map((x, j) => x + (b.p[j]-x)*k), n: a.n.map((x, j) => x + (b.n[j]-x)*k) }); }
+    let poly = [0, 1, 2].map(k => { const v = idx[t + k]; return { p: [P[3*v], P[3*v+1], P[3*v+2]], n: N ? [N[3*v], N[3*v+1], N[3*v+2]] : [0, 1, 0] }; });
+    for (const pl of planes) for (const side of ['min', 'max']) {
+      if (pl[side] === undefined) continue;
+      const L = pl[side] / S, sign = side === 'min' ? 1 : -1, res = [];
+      const keep = v => sign * (v - L) >= 0;
+      for (let i = 0; i < poly.length; i++) {
+        const a = poly[i], b = poly[(i + 1) % poly.length], ia = keep(a.p[pl.a]), ib = keep(b.p[pl.a]);
+        if (ia) res.push(a);
+        if (ia !== ib) res.push(lerp(a, b, (L - a.p[pl.a]) / (b.p[pl.a] - a.p[pl.a])));
+      }
+      poly = res; if (poly.length < 3) break;
     }
     if (poly.length < 3) continue;
     const ids = poly.map(v => push(v.p, v.n));
-    for (let i = 1; i < ids.length - 1; i++) out.push(ids[0], ids[i], ids[i+1]);
+    for (let i = 1; i < ids.length - 1; i++) out.push(ids[0], ids[i], ids[i + 1]);
   }
+  if (!out.length) { console.log('EMPTY', name); return null; }
   const prim = doc.createPrimitive().setMaterial(material || src.getMaterial())
     .setAttribute('POSITION', doc.createAccessor().setType('VEC3').setArray(new Float32Array(pos)).setBuffer(buf))
     .setAttribute('NORMAL', doc.createAccessor().setType('VEC3').setArray(new Float32Array(nrm)).setBuffer(buf))
@@ -114,15 +122,35 @@ const tri = (t, pos, idx) => { let x = 0, y = 0, z = 0; for (let k = 0; k < 3; k
 const pillars = flat(sides).filter(t => { const [x, y, z] = tri(t, P.pos, P.idx); return y > .97 && y < 1.41 && z > .15 && z < 1.12; });
 // под ручками: сами ниши/ручки (отдельные панели модели)
 const handleTris = flat(handles);
+// зона погрузки: верхняя часть заднего бампера под крышкой багажника (прямой срез по y = 0,62 м и по бокам x = ±0,8 м)
+const rearBumper = L.filter(c => c.cz < -2.0 && c.sx > 1.6 && c.cy < .7 && c.n > 2000)[0];
+console.log('rear bumper comp', rearBumper ? rearBumper.n : 'NOT FOUND');
 const roofFront = roof[0] ? roof[0].max[2] : 0.39;
 const sideMesh = (name, tris) => { const { L, R } = bySide(tris, P.pos, P.idx); makeMesh(name + '_L', paintPrim, L); makeMesh(name + '_R', paintPrim, R); };
 makeMesh('zone_hood', paintPrim, flat(hood));
 makeMesh('zone_bumper', paintPrim, flat(bumper));
 sideMesh('zone_mirrors', flat(mirrors));
 sideMesh('zone_fenders', flat(fenders));
-clipMesh('zone_roof', paintPrim, flat(roof), roofFront - .3);
+clipMesh('zone_roof', paintPrim, flat(roof), [{ a: 2, min: roofFront - .3 }]);
 sideMesh('zone_pillars', pillars);
 sideMesh('zone_handles', handleTris);
 sideMesh('zone_sills', flat(sills));
+clipMesh('zone_loading', paintPrim, rearBumper ? rearBumper.tris : [], [{ a: 1, min: .62 }, { a: 0, min: -.8, max: .8 }]);
 console.log('pillars', pillars.length, 'handleTris', handleTris.length, 'roofFront', roofFront.toFixed(2));
+
+
+// ================= САЛОН =================
+// Салон (сиденья, торпедо, обшивка) - отдельная деталь, чтобы его можно было подсветить
+// и показывать сквозь светлую плёнку. Из исходной сетки эти треугольники убираем.
+{
+  const base = nodes['Index_0_1_BD'].getMesh().listPrimitives()[0];
+  const Bc = components(base);
+  const inCabin = c => c.min[0] > -.86 && c.max[0] < .86 && c.min[1] > .38 && c.max[1] < 1.47 && c.min[2] > -2.05 && c.max[2] < 1.2;
+  const cabin = Bc.list.filter(inCabin), rest = Bc.list.filter(c => !inCabin(c));
+  makeMesh('interior', base, cabin.flatMap(c => c.tris));
+  const idxArr = base.getIndices().getArray(), out = [];
+  for (const t of rest.flatMap(c => c.tris)) out.push(idxArr[t], idxArr[t+1], idxArr[t+2]);
+  base.getIndices().setArray(new Uint32Array(out));
+  console.log('interior comps', cabin.length, 'tris', cabin.reduce((a, c) => a + c.n, 0));
+}
 await io.write(process.argv[3] || 'camry-zones.glb', doc);

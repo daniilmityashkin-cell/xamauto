@@ -49,7 +49,7 @@ function paintUI() {
     inputs[z].setAttribute('aria-valuetext', `плёнка ${v[z]}%`);
     specs[z].textContent = `VLT ${v[z]}% · ${kind(v[z])}`;
   });
-  $('.verdict__title', verdict).textContent = `Задние ${v.rear}% — ${describe(v.rear)}`;
+  $('.verdict__title', verdict).textContent = `Задние ${v.rear}% - ${describe(v.rear)}`;
   $$('[data-preset]').forEach(b => { const p = PRESETS[b.dataset.preset]; b.setAttribute('aria-pressed', String(ZONES.every(z => p[z] === v[z]))); });
   pins.forEach(p => { p.label.textContent = `${LABEL[p.zone]} ${v[p.zone]}%`; });
 }
@@ -110,7 +110,7 @@ $('#viz-share').addEventListener('click', async e => {
   const text = `Примерил тонировку: передние ${v.front}%, задние ${v.rear}%. Посмотри на 3D-модели:`;
   const btn = e.currentTarget;
   try {
-    if (navigator.share) { await navigator.share({ title: 'Примерка тонировки — ХАМ AUTO', text, url }); return; }
+    if (navigator.share) { await navigator.share({ title: 'Примерка тонировки - ХАМ AUTO', text, url }); return; }
     await navigator.clipboard.writeText(url);
     const old = btn.textContent; btn.textContent = 'Ссылка скопирована'; btn.disabled = true; setTimeout(() => { btn.textContent = old; btn.disabled = false; }, 1800);
   } catch (_) { /* окно закрыли */ }
