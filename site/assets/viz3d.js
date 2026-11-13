@@ -20,7 +20,7 @@ const VIEWS = {
   top:   { pos: V(.6, 10.8, 3.0), look: V(0, .3, .05) }
 };
 const ZONES = ['windshield', 'front', 'rear'];
-const LABEL = { windshield: 'ЛОБОВОЕ', front: 'ПЕРЕДНИЕ', rear: 'ЗАДНИЕ' };
+const LABEL = { windshield: 'ЛОБОВОЕ', front: 'ПЕРЕДНЯЯ', rear: 'ЗАДНИЕ' };
 const PRESETS = { light: { windshield: 85, front: 80, rear: 80 }, classic: { windshield: 90, front: 35, rear: 35 }, dark: { windshield: 90, front: 15, rear: 5 } };
 
 const inputs = Object.fromEntries(ZONES.map(z => [z, $('#vz-' + z)]));
@@ -60,7 +60,7 @@ const rig = new CameraRig(stage.camera);
 let ready = false, visible = false, raf = 0, last = 0, view = 'three';
 // на узком кадре отодвигаем камеру, чтобы машина целиком помещалась
 const framed = name => {
-  const v = VIEWS[name], k = clamp(1.55 / Math.max(.5, stage.W / stage.H || 1.6), 1, 2.1);
+  const v = VIEWS[name], k = clamp(1.55 / Math.max(.5, stage.W / stage.H || 1.6), 1, 2.1) * (stage.W >= 1000 ? 1.32 : 1);
   return { look: v.look, pos: v.look.clone().add(v.pos.clone().sub(v.look).multiplyScalar(k)) };
 };
 
@@ -107,7 +107,7 @@ cmpRange.addEventListener('input', () => { stage.setSplit(+cmpRange.value / 100)
 $('#viz-to-calc').addEventListener('click', () => document.dispatchEvent(new CustomEvent('xam-tint-to-calc', { detail: values() })));
 $('#viz-share').addEventListener('click', async e => {
   const v = values(), url = `${location.origin}${location.pathname}?ws=${v.windshield}&front=${v.front}&rear=${v.rear}#tint`;
-  const text = `Примерил тонировку: передние ${v.front}%, задние ${v.rear}%. Посмотри на 3D-модели:`;
+  const text = `Примерил тонировку: передняя полусфера ${v.front}%, задняя ${v.rear}%. Посмотри на 3D-модели:`;
   const btn = e.currentTarget;
   try {
     if (navigator.share) { await navigator.share({ title: 'Примерка тонировки - ХАМ AUTO', text, url }); return; }
@@ -126,6 +126,8 @@ function frame(now) {
     const f = framed('three'), a = Math.sin(now / 6000) * .07, o = f.pos.clone().sub(f.look).applyAxisAngle(V(0, 1, 0), a);
     rig.pos.copy(f.look).add(o); rig._apply();
   }
+  // на широком экране сдвигаем машину влево, чтобы её не закрывала панель
+  if (stage.W / stage.H > 1.2 && stage.W >= 1000) stage.camera.setViewOffset(stage.W, stage.H, stage.W * .12, 0, stage.W, stage.H); else stage.camera.clearViewOffset();
   stage.render(now, dt);
   pins.forEach(p => {
     const pt = stage.project(p.info.anchor, tmp), f = stage.facing(p.info.anchor, p.info.normal);

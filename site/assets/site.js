@@ -12,7 +12,7 @@ const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
 
 /* ---------- Цены (из прайса на сайте, «от») ---------- */
 const PRICES = { front: 4000, rear: 5000, lights: 5000, removal: 1000, windshield: null };
-const ZONE_NAME = { front: 'Передние боковые', rear: 'Задняя полусфера', windshield: 'Лобовое', lights: 'Плёнка на фары', removal: 'Снятие старой плёнки' };
+const ZONE_NAME = { front: 'Передняя полусфера', rear: 'Задняя полусфера', windshield: 'Лобовое', lights: 'Плёнка на фары', removal: 'Снятие старой плёнки' };
 const TG_USER = 'xamautoufa';
 
 /* ================= NAV ================= */

@@ -29,7 +29,7 @@ export const ZONE_NODES = {
   loading: ['zone_loading']
 };
 export const TINT_ZONES = ['windshield', 'front', 'rear'];
-const INTERIOR_GLOW = .04, INTERIOR_LIFT = 2.1;
+const INTERIOR_LIFT = 2.4, INTERIOR_AO = 1, INTERIOR_FILL = .55, INTERIOR_KEY = .9;
 
 export const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
 
@@ -203,11 +203,24 @@ export class CarStage {
       const n = o.name, mats = Array.isArray(o.material) ? o.material : [o.material];
       mats.forEach(m => { for (const k of ['map', 'normalMap', 'roughnessMap', 'metalnessMap', 'aoMap', 'emissiveMap']) if (m[k]) m[k].anisotropy = maxAniso; if (m.envMapIntensity !== undefined) m.envMapIntensity = .95; });
       if (n.startsWith('zone_')) { o.visible = false; return; }                  // только геометрия для подсветки
-      if (n === 'interior') {                                                    // салон: запечённая в модель тень слишком тёмная, поэтому убираем её и слегка подсвечиваем,
-        const m = (Array.isArray(o.material) ? o.material[0] : o.material).clone();   // чтобы салон читался сквозь светлую плёнку
-        m.aoMap = null; m.color = new THREE.Color(INTERIOR_LIFT, INTERIOR_LIFT, INTERIOR_LIFT);
-        m.emissive = new THREE.Color(INTERIOR_GLOW, INTERIOR_GLOW, INTERIOR_GLOW * 1.02); m.roughness = Math.max(m.roughness, .7);
-        m.envMapIntensity = 1.2; o.material = m; o.castShadow = false; o.receiveShadow = false; o.renderOrder = 2; return;
+      if (n === 'interior') {                                                    // салон: своё мягкое освещение «изнутри» по нормалям + запечённые тени и текстура кожи -
+        const m = (Array.isArray(o.material) ? o.material[0] : o.material).clone();   // сиденья, торпедо и обшивка читаются объёмными, а не силуэтом
+        m.color = new THREE.Color(INTERIOR_LIFT, INTERIOR_LIFT, INTERIOR_LIFT); m.aoMapIntensity = INTERIOR_AO; m.envMapIntensity = 1.6;
+        m.onBeforeCompile = sh => {
+          sh.fragmentShader = sh.fragmentShader.replace('#include <aomap_fragment>', `#include <aomap_fragment>
+            {
+              vec3 nW = inverseTransformDirection( normal, viewMatrix );
+              float hemi = nW.y * .5 + .5;
+              float key = clamp( dot( nW, normalize( vec3( -.25, .85, .45 ) ) ), 0., 1. );
+              float key2 = clamp( dot( nW, normalize( vec3( .6, .35, -.7 ) ) ), 0., 1. );
+              float occ = 1.0;
+              #ifdef USE_AOMAP
+                occ = ambientOcclusion;
+              #endif
+              reflectedLight.directDiffuse += diffuseColor.rgb * occ * ( ${INTERIOR_FILL.toFixed(3)} * ( .35 + .65 * hemi ) + ${INTERIOR_KEY.toFixed(3)} * key + ${(INTERIOR_KEY * .5).toFixed(3)} * key2 );
+            }`);
+        };
+        o.material = m; o.castShadow = false; o.receiveShadow = false; o.renderOrder = 2; return;
       }
       if (n === 'Paint_Color_BD') { o.material = paint; o.castShadow = o.receiveShadow = true; return; }
       const g = glassOf(n);
