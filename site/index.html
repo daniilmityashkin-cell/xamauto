@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Тонировка в Уфе — ХАМ AUTO · атермальная плёнка, фары, кожа</title>
-<meta name="description" content="Тонировка автомобиля в Уфе от 2 500 ₽: обычная и атермальная плёнка, честно о ГОСТе и 70% светопропускания. Плёнка на фары, реставрация кожи. ул. Менделеева 137к1, ежедневно 8:00–23:00.">
+<meta name="description" content="Тонировка автомобиля в Уфе от 2 500 ₽: обычная и атермальная плёнка, защитная оклейка кузова и фар, реставрация кожи. Примерь тонировку на 3D-модели. ул. Менделеева 137к1, ежедневно 8:00–23:00.">
 <link rel="canonical" href="https://xamauto.pages.dev/">
 <meta name="theme-color" content="#0E0F11">
 <meta name="format-detection" content="telephone=no">
@@ -13,7 +13,7 @@
 <meta property="og:locale" content="ru_RU">
 <meta property="og:site_name" content="ХАМ AUTO">
 <meta property="og:title" content="Тонировка в Уфе — ХАМ AUTO">
-<meta property="og:description" content="Примерь тонировку онлайн: ползунок 5–90%, честная проверка по ГОСТу и расчёт стоимости за минуту.">
+<meta property="og:description" content="Примерь тонировку на 3D-модели и посчитай стоимость за минуту. Тонировка, плёнка на фары и кузов — Уфа.">
 <meta property="og:url" content="https://xamauto.pages.dev/">
 <meta property="og:image" content="https://xamauto.pages.dev/assets/img/og-image.png">
 <meta property="og:image:width" content="1200">
@@ -29,6 +29,7 @@
 <link rel="preload" as="image" href="/assets/img/hero-900.webp" imagesrcset="/assets/img/hero-900.webp 900w, /assets/img/hero-1600.webp 1600w" imagesizes="100vw" fetchpriority="high">
 <link rel="stylesheet" href="/assets/site.css">
 <link rel="modulepreload" href="/assets/vendor/three/three.module.min.js">
+<link rel="modulepreload" href="/assets/car-scene.js">
 
 <script type="application/ld+json">
 {
@@ -86,10 +87,8 @@
   "@context": "https://schema.org",
   "@type": "FAQPage",
   "mainEntity": [
-    { "@type": "Question", "name": "Какую тонировку можно по ГОСТу?", "acceptedAnswer": { "@type": "Answer", "text": "По техрегламенту ТР ТС 018/2011 и ГОСТ 32565-2013 светопропускание лобового стекла и передних боковых стёкол должно быть не меньше 70%. Считается итог «стекло + плёнка», а не процент на упаковке плёнки: заводское стекло само пропускает примерно 75–90% света, поэтому даже плёнка 75% на многих машинах даёт итог ниже 70%. На передние стёкла законно подходят только очень светлые атермальные плёнки, и то не на каждое стекло. Заднюю полусферу можно тонировать любой плёнкой, если у машины есть оба наружных зеркала. На лобовое разрешена полоса шириной не больше 140 мм сверху." } },
     { "@type": "Question", "name": "Чем атермальная плёнка отличается от обычной?", "acceptedAnswer": { "@type": "Answer", "text": "Обычная тонировка затемняет стекло. Атермальная почти прозрачная, но задерживает часть тепла от солнца, поэтому салон меньше нагревается. У нас обычная и атермальная тонировка стоят по одному прайсу: Суприм, LLumar и NDFOS — обычные, UltraVision и Спектрол — атермальные." } },
     { "@type": "Question", "name": "Сколько времени занимает тонировка?", "acceptedAnswer": { "@type": "Answer", "text": "Ориентировочно: задняя полусфера — 1–2 часа, полный круг — около 3 часов, комплексная защитная оклейка — 1–2 дня. Это предварительные сроки: уточним их при записи по модели автомобиля и составу работ." } },
-    { "@type": "Question", "name": "Можно ли тонировать передние стёкла?", "acceptedAnswer": { "@type": "Answer", "text": "Важен итоговый показатель светопропускания стекла вместе с плёнкой. Процент плёнки сам по себе не подтверждает соответствие требованиям. Прибора для замера в студии нет — услугу измерения не предлагаем." } },
     { "@type": "Question", "name": "Когда можно опускать стёкла после тонировки?", "acceptedAnswer": { "@type": "Answer", "text": "Через три дня. Плёнке нужно просохнуть, иначе край может сдвинуться." } },
     { "@type": "Question", "name": "Какая гарантия на тонировку?", "acceptedAnswer": { "@type": "Answer", "text": "Гарантия 1 год на установку. Если отошёл край или появился пузырь — приезжай, переклеим." } },
     { "@type": "Question", "name": "Снимаете старую тонировку?", "acceptedAnswer": { "@type": "Answer", "text": "Да. Снятие плёнки со всех стёкол автомобиля — от 1 000 ₽. Стоимость зависит от состояния плёнки и сложности снятия; уточним после осмотра." } }
@@ -97,10 +96,11 @@
 }
 </script>
 <script src="/assets/booking.js" defer></script>
-<script src="/assets/xam-protection.js" defer></script>
 <script src="/assets/bg.js" defer></script>
 <script src="/assets/site.js" defer></script>
 <script src="/assets/story.js" type="module"></script>
+<script src="/assets/viz3d.js" type="module"></script>
+<script src="/assets/protection3d.js" type="module"></script>
 </head>
 <body>
 <a class="skip" href="#main">К содержанию</a>
@@ -148,7 +148,7 @@
       <span class="ln"><span>стильно</span></span>
       <span class="ln"><span>и&nbsp;честно</span></span>
     </h1>
-    <p class="hero__lead">Клеим чисто и честно говорим, что по закону, а что нет. Подберём плёнку под твою машину и задачу.</p>
+    <p class="hero__lead">Клеим чисто, без пузырей и пыли. Подберём плёнку под твою машину и задачу — и покажем результат заранее.</p>
     <div class="hero__cta">
       <a class="btn btn--accent" href="#booking" data-magnetic>Записаться на тонировку <span aria-hidden="true">→</span></a>
       <a class="btn btn--ghost" href="#tint">Примерить плёнку</a>
@@ -207,25 +207,25 @@
     <article class="chapter chapter--r">
       <div class="chapter__card">
         <p class="eyebrow mono">[ 01 / ПЕРЕДНИЕ БОКОВЫЕ ]</p>
-        <h2 class="chapter__title">Только светлая атермалка</h2>
-        <p>По ТР ТС 018/2011 итог «стекло + плёнка» — не меньше 70%. Ставим светлую атермальную плёнку: салон меньше греется, а к стеклу не придраться.</p>
-        <p class="spec mono">ИТОГ ≥ 70% · ULTRAVISION · СПЕКТРОЛ · ОТ 4 000 ₽</p>
+        <h2 class="chapter__title">Свет без жары</h2>
+        <p>Светлая атермальная плёнка на передних стёклах: салон меньше нагревается, солнце не слепит, а обзор остаётся чистым.</p>
+        <p class="spec mono">АТЕРМАЛЬНАЯ · ULTRAVISION · СПЕКТРОЛ · ОТ 4 000 ₽</p>
       </div>
     </article>
     <article class="chapter">
       <div class="chapter__card">
         <p class="eyebrow mono">[ 02 / ЗАДНЯЯ ПОЛУСФЕРА ]</p>
-        <h2 class="chapter__title">Хоть 5% — и это законно</h2>
-        <p>Задние боковые и заднее стекло можно тонировать любой плёнкой, если у машины есть оба наружных зеркала. Приватность днём, а ночью сзади ничего не слепит.</p>
+        <h2 class="chapter__title">Приватность до 5%</h2>
+        <p>Задние двери и заднее стекло — от лёгкого затемнения до «глухой» плёнки. Днём салон не видно снаружи, а пассажирам комфортно.</p>
         <p class="spec mono">VLT 5–35% · СУПРИМ · LLUMAR · NDFOS · ОТ 5 000 ₽</p>
       </div>
     </article>
     <article class="chapter chapter--r">
       <div class="chapter__card">
         <p class="eyebrow mono">[ 03 / ЛОБОВОЕ ]</p>
-        <h2 class="chapter__title">Атермалка или полоса 14 см</h2>
-        <p>На лобовое — только очень светлая атермальная плёнка или полоса до 140 мм по верхнему краю. Тёмное лобовое не клеим: это опасно и незаконно.</p>
-        <p class="spec mono">ИТОГ ≥ 70% · ПОЛОСА ≤ 140 ММ · ПО ЗАПРОСУ</p>
+        <h2 class="chapter__title">Лобовое без бликов</h2>
+        <p>Прозрачная атермальная плёнка или тёмная полоса по верхнему краю — меньше жары и слепящего солнца, обзор не страдает.</p>
+        <p class="spec mono">АТЕРМАЛЬНАЯ · ПОЛОСА ПО ВЕРХУ · ПО ЗАПРОСУ</p>
       </div>
     </article>
     <article class="chapter">
@@ -240,7 +240,7 @@
       <div class="chapter__card">
         <p class="eyebrow mono">[ 05 / ПОЛНЫЙ КРУГ ]</p>
         <h2 class="chapter__title">Полный круг — от 9 000 ₽</h2>
-        <p>Передние по ГОСТу, задние — как хочешь. Примерь процент на фото или посчитай свою машину.</p>
+        <p>Подберём процент под каждую зону. Примерь тонировку на 3D-модели или посчитай свою машину.</p>
         <div class="chapter__cta">
           <a class="btn btn--accent" href="#tint" data-magnetic>Примерить плёнку</a>
           <a class="btn btn--ghost" href="#calc">Посчитать</a>
@@ -259,59 +259,78 @@
         <p class="eyebrow mono">[ 01 / ПРИМЕРКА ]</p>
         <h2 class="h2 reveal-lines"><span class="ln"><span>Примерь тонировку</span></span><span class="ln"><span>до записи</span></span></h2>
       </div>
-      <p class="sec__lead">Двигай ползунки — стёкла на фото темнеют в реальном времени. Мы сразу считаем итог «стекло + плёнка» и честно говорим, где начинается штраф.</p>
+      <p class="sec__lead">Двигай ползунки — стёкла на 3D-модели темнеют в реальном времени. Меняй ракурс, сравнивай «до / после» и сразу переноси выбор в расчёт.</p>
     </div>
 
     <div class="viz" id="viz">
       <div class="viz__stage">
-        <canvas class="viz__canvas" id="viz-canvas" width="1280" height="640" role="img" aria-label="Porsche 911 в профиль: переднее боковое и заднее стекло затемняются по выбранной плёнке">
-          <img src="/assets/img/viz-911.webp" alt="Porsche 911 Targa в профиль на подземном паркинге" width="1280" height="640">
-        </canvas>
-        <div class="pin pin--fr mono" data-zone="front" aria-hidden="true"><span id="pin-fr">ПЕРЕДНИЕ ≈ 72%</span><i></i></div>
-        <div class="pin pin--rear mono" data-zone="rear" aria-hidden="true"><span id="pin-rear">ЗАДНИЕ ≈ 14%</span><i></i></div>
-        <p class="viz__caption mono">ЗАТЕМНЕНИЕ — СИМУЛЯЦИЯ · ФОТО: <a href="https://commons.wikimedia.org/wiki/File:Porsche_911_Targa_pink_dllu.jpg" target="_blank" rel="noopener">DLLU, CC BY-SA 4.0</a></p>
+        <div class="viz__frame">
+          <canvas class="viz__canvas" role="img" aria-label="3D-модель Toyota Camry: стёкла темнеют по выбранной плёнке"></canvas>
+          <div class="viz__poster" aria-hidden="true"><span class="mono">ЗАГРУЖАЕМ 3D…</span></div>
+          <div class="viz__pins" aria-hidden="true"></div>
+          <div class="cmp" hidden>
+            <div class="cmp__line" aria-hidden="true"><span>↔</span></div>
+            <input class="cmp__range" type="range" min="3" max="97" value="50" aria-label="Граница сравнения «до / после»">
+            <span class="cmp__tag cmp__tag--l mono" aria-hidden="true">ДО</span><span class="cmp__tag cmp__tag--r mono" aria-hidden="true">ПОСЛЕ</span>
+          </div>
+        </div>
+        <div class="viz__views" role="group" aria-label="Ракурс">
+          <button type="button" class="chip" data-view="three" aria-pressed="true">3/4</button>
+          <button type="button" class="chip" data-view="side" aria-pressed="false">Сбоку</button>
+          <button type="button" class="chip" data-view="front" aria-pressed="false">Спереди</button>
+          <button type="button" class="chip" data-view="rear" aria-pressed="false">Сзади</button>
+          <button type="button" class="chip" data-view="top" aria-pressed="false">Сверху</button>
+        </div>
+        <p class="viz__caption mono">ЗАТЕМНЕНИЕ — СИМУЛЯЦИЯ · 3D: <a href="https://sketchfab.com/3d-models/toyota-camry-2020-236a5a6e2fa6420fbdf641f4800cd544" target="_blank" rel="noopener">Toyota Camry 2020, ItsDiyor, CC BY 4.0</a></p>
       </div>
 
       <div class="viz__panel">
+        <div class="ctrl" data-zone="windshield">
+          <div class="ctrl__top">
+            <label class="ctrl__label mono" for="vz-windshield">01 · ЛОБОВОЕ</label>
+            <output class="ctrl__val num" for="vz-windshield" id="vz-windshield-out">90%</output>
+          </div>
+          <input class="range" type="range" id="vz-windshield" min="5" max="90" step="1" value="90" aria-describedby="vz-windshield-spec">
+          <div class="ticks mono" aria-hidden="true"><span>5</span><span>35</span><span>50</span><span>70</span><span>90</span></div>
+          <p class="spec mono" id="vz-windshield-spec"></p>
+        </div>
         <div class="ctrl" data-zone="front">
           <div class="ctrl__top">
-            <label class="ctrl__label mono" for="vz-front">01 · ПЕРЕДНИЕ БОКОВЫЕ</label>
-            <output class="ctrl__val num" for="vz-front" id="vz-front-out">80%</output>
+            <label class="ctrl__label mono" for="vz-front">02 · ПЕРЕДНИЕ БОКОВЫЕ</label>
+            <output class="ctrl__val num" for="vz-front" id="vz-front-out">70%</output>
           </div>
-          <input class="range" type="range" id="vz-front" min="5" max="90" step="1" value="80" aria-describedby="vz-front-spec">
+          <input class="range" type="range" id="vz-front" min="5" max="90" step="1" value="70" aria-describedby="vz-front-spec">
           <div class="ticks mono" aria-hidden="true"><span>5</span><span>35</span><span>50</span><span>70</span><span>90</span></div>
-          <p class="spec mono" id="vz-front-spec">VLT 80% · АТЕРМАЛЬНАЯ · ИТОГ ≈ 72%</p>
+          <p class="spec mono" id="vz-front-spec"></p>
         </div>
-
         <div class="ctrl" data-zone="rear">
           <div class="ctrl__top">
-            <label class="ctrl__label mono" for="vz-rear">02 · ЗАДНЯЯ ПОЛУСФЕРА</label>
+            <label class="ctrl__label mono" for="vz-rear">03 · ЗАДНЯЯ ПОЛУСФЕРА</label>
             <output class="ctrl__val num" for="vz-rear" id="vz-rear-out">15%</output>
           </div>
           <input class="range" type="range" id="vz-rear" min="5" max="90" step="1" value="15" aria-describedby="vz-rear-spec">
           <div class="ticks mono" aria-hidden="true"><span>5</span><span>35</span><span>50</span><span>70</span><span>90</span></div>
-          <p class="spec mono" id="vz-rear-spec">VLT 15% · ТОНИРОВОЧНАЯ · ИТОГ ≈ 14% · ОГРАНИЧЕНИЙ НЕТ*</p>
+          <p class="spec mono" id="vz-rear-spec"></p>
         </div>
 
-        <div class="ctrl ctrl--glass">
-          <span class="ctrl__label mono" id="vz-glass-label">СТЕКЛО БЕЗ ПЛЁНКИ</span>
-          <div class="seg" role="radiogroup" aria-labelledby="vz-glass-label">
-            <button type="button" role="radio" aria-checked="true" data-glass="90">90%</button>
-            <button type="button" role="radio" aria-checked="false" data-glass="85">85%</button>
-            <button type="button" role="radio" aria-checked="false" data-glass="80">80%</button>
+        <div class="viz__tools">
+          <div class="presets" role="group" aria-label="Готовые варианты">
+            <button type="button" class="chip" data-preset="light">Светлая атермалка</button>
+            <button type="button" class="chip" data-preset="classic">Классика 35%</button>
+            <button type="button" class="chip" data-preset="dark">Глухая 5%</button>
           </div>
+          <button class="btn btn--ghost btn--sm" type="button" id="viz-compare" aria-pressed="false">До / после</button>
         </div>
 
         <div class="verdict" id="viz-verdict" role="status" aria-live="polite">
-          <p class="verdict__title">Передние: итог ≈ 72% — в пределах нормы</p>
-          <p class="verdict__text">Оценка без замера. Точное значение покажет только прибор, его в студии нет.</p>
+          <p class="verdict__title"></p>
+          <p class="verdict__text">Оценка без замера: реальный вид зависит от стекла, плёнки и освещения.</p>
         </div>
 
         <div class="viz__actions">
           <a class="btn btn--accent" href="#calc" id="viz-to-calc" data-magnetic>Посчитать с этой плёнкой <span aria-hidden="true">→</span></a>
           <button class="btn btn--ghost" type="button" id="viz-share">Поделиться</button>
         </div>
-        <p class="note">* Задние стёкла можно тонировать любой плёнкой, если у машины есть оба наружных зеркала. У лобового и передних боковых по ТР ТС 018/2011 итоговое светопропускание должно быть не меньше 70%. Визуализация условная: реальный вид зависит от стекла, плёнки и освещения.</p>
       </div>
     </div>
   </div>
@@ -443,7 +462,6 @@
             <p class="total__label mono" id="calc-pack">ПОЛНЫЙ КРУГ</p>
             <p class="total__sum"><span class="total__from">от</span> <span id="calc-sum" class="num">9 000</span> ₽</p>
             <ul class="total__lines mono" id="calc-lines"></ul>
-            <p class="total__warn" id="calc-warn" hidden></p>
             <p class="note">Для кроссоверов и внедорожников стоимость может быть выше — уточним по модели. Обычная и атермальная плёнка — по одному прайсу.</p>
             <div class="total__cta">
               <a class="btn btn--accent" id="calc-tg" href="https://t.me/xamautoufa" target="_blank" rel="noopener" data-magnetic>Отправить расчёт в Telegram</a>
@@ -500,16 +518,51 @@
 
 <!-- ============ 05 · ЗАЩИТА ============ -->
 <section class="sec sec--dark" id="protection" data-wipe>
+  <span class="ghost" aria-hidden="true">PPF</span>
   <div class="wrap">
-    <xam-protection>
-      <div class="sec__head">
-        <div>
-          <p class="eyebrow mono">[ 05 / ЗАЩИТА ЗОН РИСКА ]</p>
-          <h2 class="h2">Защита, которую не видно</h2>
-        </div>
-        <p class="sec__lead">Акция: все 9 зон — 40 000 ₽. Капот, передний бампер, зеркала, фары, передние крылья, полоса на крышу, стойки, зоны под ручками и пороги.</p>
+    <div class="sec__head">
+      <div>
+        <p class="eyebrow mono">[ 05 / ЗАЩИТА ЗОН РИСКА ]</p>
+        <h2 class="h2 reveal-lines"><span class="ln"><span>Защита,</span></span><span class="ln"><span>которую не видно</span></span></h2>
       </div>
-    </xam-protection>
+      <p class="sec__lead">Нажми на точку на машине — приблизим деталь, подсветим зону оклейки и расскажем, от чего она защищает.</p>
+    </div>
+
+    <div class="offer">
+      <div><span class="mono">АКЦИЯ · ВСЕ 9 ЗОН</span><strong class="num">40 000 ₽</strong></div>
+      <p>Капот, передний бампер, зеркала, фары, передние крылья, полоса на крышу, стойки, зоны под ручками и пороги. Плёнки: Глисс Про / Спектрол.</p>
+      <a class="btn btn--ghost btn--sm" href="#booking" data-service="Защита зон риска">Обсудить оклейку →</a>
+    </div>
+
+    <div class="prot" id="prot">
+      <div class="prot__stage">
+        <canvas class="prot__canvas" aria-hidden="true"></canvas>
+        <div class="prot__dots" aria-hidden="false"></div>
+        <p class="prot__hint mono">ВЫБЕРИ ДЕТАЛЬ НА АВТОМОБИЛЕ</p>
+        <button type="button" class="prot__reset chip" hidden>← Весь автомобиль</button>
+        <div class="prot__card" id="prot-card" role="region" aria-live="polite" aria-labelledby="prot-title" tabindex="-1" hidden>
+          <button type="button" class="prot__close" aria-label="Закрыть">×</button>
+          <p class="mono prot__num" id="prot-num">01 / 09</p>
+          <h3 id="prot-title">Капот</h3>
+          <p id="prot-desc"></p>
+          <p class="prot__detail" id="prot-detail"></p>
+          <a class="btn btn--accent btn--sm" href="#booking" data-service="Защита зон риска">Рассчитать оклейку →</a>
+        </div>
+        <p class="prot__credit mono">3D: <a href="https://sketchfab.com/3d-models/toyota-camry-2020-236a5a6e2fa6420fbdf641f4800cd544" target="_blank" rel="noopener">Toyota Camry 2020, ItsDiyor, CC BY 4.0</a></p>
+      </div>
+      <div class="prot__list" role="group" aria-label="Зоны защиты">
+        <button type="button" data-zone="hood" aria-pressed="false">Капот</button>
+        <button type="button" data-zone="bumper" aria-pressed="false">Передний бампер</button>
+        <button type="button" data-zone="mirrors" aria-pressed="false">Зеркала</button>
+        <button type="button" data-zone="lights" aria-pressed="false">Фары</button>
+        <button type="button" data-zone="fenders" aria-pressed="false">Передние крылья</button>
+        <button type="button" data-zone="roof" aria-pressed="false">Полоса на крышу</button>
+        <button type="button" data-zone="pillars" aria-pressed="false">Стойки</button>
+        <button type="button" data-zone="handles" aria-pressed="false">Под ручками</button>
+        <button type="button" data-zone="sills" aria-pressed="false">Пороги</button>
+      </div>
+      <p class="note">Подсветка показывает зону оклейки на 3D-модели, это не фото выполненной работы. Возможность и состав работ уточняются по автомобилю. Плёнка не гарантирует защиту при любом воздействии. Стоимость отдельного элемента и условия гарантии — при расчёте.</p>
+    </div>
   </div>
 </section>
 
@@ -600,24 +653,12 @@
     </div>
     <div class="faq__list">
       <details class="qa" name="faq" open>
-        <summary><h3>Какую тонировку можно по ГОСТу?</h3><span class="qa__icon" aria-hidden="true"></span></summary>
-        <div class="qa__a">
-          <p>По техрегламенту ТР ТС 018/2011 и ГОСТ 32565-2013 светопропускание лобового стекла и передних боковых стёкол должно быть <b>не меньше 70%</b>. Считается итог «стекло + плёнка», а не процент на упаковке плёнки: заводское стекло само пропускает примерно 75–90% света, поэтому даже плёнка 75% на многих машинах даёт итог ниже 70%.</p>
-          <p>На передние стёкла законно подходят только очень светлые атермальные плёнки, и то не на каждое стекло. Заднюю полусферу можно тонировать любой плёнкой, если у машины есть оба наружных зеркала. На лобовое разрешена полоса шириной не больше 140 мм сверху.</p>
-          <p class="spec mono">ЛОБОВОЕ ≥ 70% · ПЕРЕДНИЕ БОКОВЫЕ ≥ 70% · ЗАДНИЕ — БЕЗ ОГРАНИЧЕНИЙ</p>
-        </div>
-      </details>
-      <details class="qa" name="faq">
         <summary><h3>Чем атермальная плёнка отличается от обычной?</h3><span class="qa__icon" aria-hidden="true"></span></summary>
         <div class="qa__a"><p>Обычная тонировка затемняет стекло. Атермальная почти прозрачная, но задерживает часть тепла от солнца, поэтому салон меньше нагревается. У нас обычная и атермальная тонировка стоят по одному прайсу: Суприм, LLumar и NDFOS — обычные, UltraVision и Спектрол — атермальные.</p></div>
       </details>
       <details class="qa" name="faq">
         <summary><h3>Сколько времени занимает тонировка?</h3><span class="qa__icon" aria-hidden="true"></span></summary>
         <div class="qa__a"><p>Ориентировочно: задняя полусфера — 1–2 часа, полный круг — около 3 часов, комплексная защитная оклейка — 1–2 дня. Это предварительные сроки: уточним их при записи по модели автомобиля и составу работ.</p></div>
-      </details>
-      <details class="qa" name="faq">
-        <summary><h3>Можно ли тонировать передние стёкла?</h3><span class="qa__icon" aria-hidden="true"></span></summary>
-        <div class="qa__a"><p>Важен итоговый показатель светопропускания стекла вместе с плёнкой. Процент плёнки сам по себе не подтверждает соответствие требованиям. Прибора для замера в студии нет — услугу измерения не предлагаем.</p></div>
       </details>
       <details class="qa" name="faq">
         <summary><h3>Когда можно опускать стёкла?</h3><span class="qa__icon" aria-hidden="true"></span></summary>
