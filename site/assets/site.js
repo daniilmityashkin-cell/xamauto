@@ -249,7 +249,8 @@ if (!reduced && 'IntersectionObserver' in window) {
 /* «Примерка»: на телефонах и планшетах блока нет совсем - удаляем его из страницы.
    На компьютере подключаем 3D-сцену примерки. */
 if (matchMedia('(max-width: 999px), (hover: none) and (pointer: coarse)').matches) {
-  document.querySelectorAll('#tint, .hide-phone').forEach(el => el.remove());
+  // на телефоне нет «Примерки», 3D-истории в начале и кнопок ↑↓ - только «Защита зон риска» в 3D
+  document.querySelectorAll('#tint, #story, #secnav, .hide-phone').forEach(el => el.remove());
   // без «Примерки» перенумеровываем секции подряд: [ 01 / УСЛУГИ ], [ 02 / РАСЧЁТ ] ...
   let n = 0;
   document.querySelectorAll('main > section.sec .eyebrow').forEach(el => {
@@ -257,7 +258,9 @@ if (matchMedia('(max-width: 999px), (hover: none) and (pointer: coarse)').matche
     if (m) el.textContent = `[ ${String(++n).padStart(2, '0')} / ${m[1]} ]`;
   });
 } else {
-  const sc = document.createElement('script'); sc.type = 'module'; sc.src = '/assets/viz3d.js?v=9f8cb229'; document.head.appendChild(sc);
+  for (const src of ['/assets/story.js?v=44049b0d', '/assets/viz3d.js?v=9f8cb229']) {
+    const sc = document.createElement('script'); sc.type = 'module'; sc.src = src; document.head.appendChild(sc);
+  }
 }
 
 /* Медиа (фото, 3D-сцены) нельзя сохранить правым кликом, перетаскиванием или долгим нажатием.

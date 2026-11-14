@@ -18,7 +18,9 @@ for f in A.glob('*.js'):
     if s2 != s: f.write_text(s2)
 # 2) ссылки из site.js на динамически подгружаемый модуль
 site = A / 'site.js'
-s = site.read_text().replace("'/assets/viz3d.js'", f"'/assets/viz3d.js?v={h(A / 'viz3d.js')}'")
+s = site.read_text()
+for name in ('story.js', 'viz3d.js'):
+    s = s.replace(f"'/assets/{name}'", f"'/assets/{name}?v={h(A / name)}'")
 site.write_text(s)
 # 3) HTML
 for page in SITE.glob('*.html'):

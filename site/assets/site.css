@@ -837,3 +837,5 @@ h1,h2,h3,p{margin:0}
 
 /* ===== защита медиа от сохранения (сдерживающая мера) ===== */
 img,canvas,svg image,.work,.card img{-webkit-user-drag:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+
+@media (max-width:999px),(hover:none) and (pointer:coarse){#story,#secnav{display:none!important}}
