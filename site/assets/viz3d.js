@@ -1,7 +1,7 @@
 /* Примерка тонировки на 3D-модели: три ползунка, сравнение «до / после»,
    ракурсы, готовые варианты. Состояние плёнки хранится в сцене и не сбрасывается
    при смене ракурса. Подсветка стекла совпадает с его геометрией. */
-import { CarStage, THREE, CameraRig, clamp } from './car-scene.js';
+import { CarStage, THREE, CameraRig, clamp } from './car-scene.js?v=d422e195';
 
 const root = document.getElementById('viz');
 if (!root) throw new Error('no viz');

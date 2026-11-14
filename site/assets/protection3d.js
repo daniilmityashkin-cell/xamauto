@@ -2,7 +2,7 @@
    Точки на машине → камера плавно подлетает к детали, зона подсвечивается по её
    настоящей геометрии (отдельные поверхности модели, без координатных боксов),
    рядом карточка с объяснением. Предыдущая подсветка гаснет, новая проявляется. */
-import { CarStage, THREE, CameraRig } from './car-scene.js';
+import { CarStage, THREE, CameraRig } from './car-scene.js?v=d422e195';
 
 const root = document.getElementById('prot');
 if (!root) throw new Error('no protection block');

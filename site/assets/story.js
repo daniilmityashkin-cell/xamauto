@@ -2,7 +2,7 @@
    (мягкий разгон и торможение, горизонт не наклоняется), стёкла тонируются прямо
    на модели, зона главы мягко подсвечивается. Положение камеры - функция только
    прогресса прокрутки, поэтому вперёд и назад всё выглядит одинаково. */
-import { CarStage, THREE, Damper, clamp } from './car-scene.js';
+import { CarStage, THREE, Damper, clamp } from './car-scene.js?v=d422e195';
 
 const section = document.getElementById('story');
 const canvas = section && section.querySelector('.story__canvas');

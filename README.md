@@ -34,6 +34,8 @@ site/
 - **3D-модель**: [Toyota Camry 2020](https://sketchfab.com/3d-models/toyota-camry-2020-236a5a6e2fa6420fbdf641f4800cd544) by ItsDiyor, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Подпись с автором на сайте обязательна. Исходная модель склеивала все стёкла и всю краску в одну сетку, поэтому её подготовил скрипт `tools/build-camry.mjs`: он делит модель на отдельные стёкла (лобовое, заднее, передние и задние боковые, фары) и на поверхности зон оклейки по связным панелям кузова, без координатных боксов. Результат — `assets/models/camry.glb` (1,8 МБ, meshopt + WebP). Пересборка из исходного glb: `node tools/build-camry.mjs source.glb out.glb`, затем `npx gltf-transform optimize out.glb tmp.glb --texture-compress webp --texture-size 1024 --compress meshopt --simplify false --join false --flatten false --instance false --palette false --prune false`, затем `node tools/apply-plate.mjs tmp.glb camry.glb` (вставляет номер с логотипом в полном разрешении 2560 px; текстура строится `python3 tools/make-plate.py tools/logo-src.png tools/plate.png`). Салон вынесен в отдельную деталь `interior`, зона погрузки - верхняя часть заднего бампера (`zone_loading`).
 - **Фото в визуализаторе**: Porsche 911 Targa, автор Dllu, [CC BY-SA 4.0](https://commons.wikimedia.org/wiki/File:Porsche_911_Targa_pink_dllu.jpg). Подпись с автором обязательна, она есть на картинке.
 
+**Перед каждым деплоем** запускайте `python3 tools/stamp-assets.py`: он ставит метки версий (`?v=хеш`) на JS и CSS, иначе встроенные браузеры Instagram/Telegram показывают старую версию сайта до недели.
+
 ## Структура
 
 ```

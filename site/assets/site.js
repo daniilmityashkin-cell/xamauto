@@ -257,7 +257,7 @@ if (matchMedia('(max-width: 999px), (hover: none) and (pointer: coarse)').matche
     if (m) el.textContent = `[ ${String(++n).padStart(2, '0')} / ${m[1]} ]`;
   });
 } else {
-  const sc = document.createElement('script'); sc.type = 'module'; sc.src = '/assets/viz3d.js'; document.head.appendChild(sc);
+  const sc = document.createElement('script'); sc.type = 'module'; sc.src = '/assets/viz3d.js?v=9f8cb229'; document.head.appendChild(sc);
 }
 
 /* Медиа (фото, 3D-сцены) нельзя сохранить правым кликом, перетаскиванием или долгим нажатием.
