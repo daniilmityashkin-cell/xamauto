@@ -246,7 +246,10 @@ if (!reduced && 'IntersectionObserver' in window) {
   });
 })();
 
-/* «Примерка» (3D) грузится только на компьютере и планшете: на телефоне блока нет */
-if (!matchMedia('(max-width: 760px)').matches) {
+/* «Примерка»: на телефонах и планшетах блока нет совсем - удаляем его из страницы.
+   На компьютере подключаем 3D-сцену примерки. */
+if (matchMedia('(max-width: 999px), (hover: none) and (pointer: coarse)').matches) {
+  document.querySelectorAll('#tint, .hide-phone').forEach(el => el.remove());
+} else {
   const sc = document.createElement('script'); sc.type = 'module'; sc.src = '/assets/viz3d.js'; document.head.appendChild(sc);
 }

@@ -808,3 +808,29 @@ h1,h2,h3,p{margin:0}
   .prot__num{font-size:9px}
 }
 @media (max-width:760px){.story__hud-row{top:0;bottom:auto}}
+
+/* ===== телефон/планшет: «Примерки» нет; «Защита зон» компактнее ===== */
+@media (max-width:999px),(hover:none) and (pointer:coarse){
+  .hide-phone,#tint{display:none!important}
+}
+@media (max-width:760px){
+  #protection{padding:36px 0 28px}
+  #protection .sec__head{margin-bottom:14px;gap:8px}
+  #protection .eyebrow{margin-bottom:8px}
+  #protection .h2{font-size:26px}
+  #protection .sec__lead{font-size:14px;line-height:1.5;padding-bottom:0}
+  #protection .offer{padding:12px 14px;gap:6px 14px;margin-bottom:10px;border-radius:14px;align-items:center}
+  #protection .offer>div{display:flex;align-items:baseline;gap:10px;flex:1 1 100%}
+  #protection .offer strong{font-size:22px;margin-top:0}
+  #protection .offer p{display:none}
+  #protection .offer .btn{min-height:36px;width:100%}
+  .prot__canvas{aspect-ratio:1/1.02}
+  .prot__hint{top:8px;left:10px;padding:6px 10px;font-size:8px}
+  .prot__reset{top:8px;right:10px}
+  .prot__list{margin:8px calc(-1*var(--gut)) 6px;gap:6px}
+  .prot__list button{padding:8px 12px;font-size:12px}
+  #protection .note{font-size:10px;line-height:1.45}
+  .prot__card{max-height:58%;padding:12px 14px!important}
+  .prot__card h3{font-size:16px}
+  .prot__card p{font-size:12px}
+}

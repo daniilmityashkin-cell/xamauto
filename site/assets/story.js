@@ -25,7 +25,7 @@ const KEYS = [
 ];
 const N = KEYS.length - 1;
 // множитель дистанции камеры для вертикального экрана (по главам)
-const MOB = [1.5, 1.9, 1.75, 1.6, 1.65, 1.5];
+const MOB = [1.85, 1.9, 1.75, 1.6, 1.65, 1.85];
 const posCurve = new THREE.CatmullRomCurve3(KEYS.map(k => new THREE.Vector3(...k.pos)), false, 'centripetal');
 const lookCurve = new THREE.CatmullRomCurve3(KEYS.map(k => new THREE.Vector3(...k.look)), false, 'centripetal');
 
