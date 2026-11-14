@@ -1,3 +1,16 @@
+/* Свежая версия во встроенных браузерах (Instagram, Telegram): если HTML взят из кэша,
+   номер сборки на странице не совпадёт с /version.txt - перезагружаем один раз с новым адресом. */
+(() => {
+  const cur = document.querySelector('meta[name="xam-build"]')?.content;
+  if (!cur || !window.fetch) return;
+  fetch('/version.txt', { cache: 'no-store' }).then(r => r.ok ? r.text() : '').then(t => {
+    const v = t.trim();
+    if (!/^[0-9a-f]{8}$/.test(v) || v === cur) return;
+    try { if (sessionStorage.getItem('xam-reload') === v) return; sessionStorage.setItem('xam-reload', v); } catch { return; }
+    const u = new URL(location.href); u.searchParams.set('v', v); location.replace(u.href);
+  }).catch(() => {});
+})();
+
 /* ХАМ AUTO - визуализатор тонировки, калькулятор, запись, фирменные движения.
    Весь текст страницы лежит в HTML; этот файл только оживляет его. */
 (() => {

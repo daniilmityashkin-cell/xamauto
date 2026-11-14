@@ -28,3 +28,12 @@ for page in SITE.glob('*.html'):
     s = re.sub(r'(/assets/[\w.-]+\.(?:js|css))(?=")', lambda m: f"{m.group(1)}?v={h(SITE / m.group(1).lstrip('/'))}", s)
     page.write_text(s)
 print('stamped', leaf)
+# 4) номер сборки: страница сверяет его с /version.txt и один раз перезагружается,
+#    если встроенный браузер показал закэшированный HTML
+idx = SITE / 'index.html'
+s = re.sub(r'<meta name="xam-build" content="[0-9a-f]*">\n', '', idx.read_text())
+build = hashlib.sha1(s.encode()).hexdigest()[:8]
+s = s.replace('<meta name="viewport"', f'<meta name="xam-build" content="{build}">\n<meta name="viewport"', 1)
+idx.write_text(s)
+(SITE / 'version.txt').write_text(build + '\n')
+print('build', build)
