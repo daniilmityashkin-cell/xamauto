@@ -250,6 +250,21 @@ if (!reduced && 'IntersectionObserver' in window) {
    На компьютере подключаем 3D-сцену примерки. */
 if (matchMedia('(max-width: 999px), (hover: none) and (pointer: coarse)').matches) {
   document.querySelectorAll('#tint, .hide-phone').forEach(el => el.remove());
+  // без «Примерки» перенумеровываем секции подряд: [ 01 / УСЛУГИ ], [ 02 / РАСЧЁТ ] ...
+  let n = 0;
+  document.querySelectorAll('main > section.sec .eyebrow').forEach(el => {
+    const m = el.textContent.match(/^\[\s*\d+\s*\/\s*(.+?)\s*\]$/);
+    if (m) el.textContent = `[ ${String(++n).padStart(2, '0')} / ${m[1]} ]`;
+  });
 } else {
   const sc = document.createElement('script'); sc.type = 'module'; sc.src = '/assets/viz3d.js'; document.head.appendChild(sc);
 }
+
+/* Медиа (фото, 3D-сцены) нельзя сохранить правым кликом, перетаскиванием или долгим нажатием.
+   Это сдерживающая мера: скриншот и инструменты разработчика браузер не блокирует. */
+(() => {
+  const media = el => el && el.closest && el.closest('img, canvas, picture, figure, .card, .work, .topview');
+  document.addEventListener('contextmenu', e => { if (media(e.target)) e.preventDefault(); });
+  document.addEventListener('dragstart', e => { if (media(e.target)) e.preventDefault(); });
+  document.querySelectorAll('img').forEach(i => { i.draggable = false; });
+})();

@@ -17,7 +17,7 @@
   --line-2:rgba(255,255,255,.16);
   --text:#EDEDE9;
   --muted:#9A9C9F;
-  --dim:#6B6E73;
+  --dim:#8E9196;
   --accent:#F4F4F0;
   --accent-ink:#0E0F11;
   --accent-soft:rgba(255,255,255,.07);
@@ -421,7 +421,7 @@ h1,h2,h3,p{margin:0}
 .sec--light{
   --bg:#ECECEA;--bg-2:#FFFFFF;--bg-3:#E4E4E2;--bg-4:#D6D6D4;
   --line:rgba(14,15,17,.08);--line-2:rgba(14,15,17,.14);
-  --text:#0E0F11;--muted:#5E6064;--dim:#8C8E92;
+  --text:#0E0F11;--muted:#55575C;--dim:#6A6C71;
   --accent:#0E0F11;--accent-ink:#F4F4F0;--accent-soft:rgba(14,15,17,.05);
   --chrome:linear-gradient(180deg,#3A3C40 0%,#16181B 55%,#0B0C0E 100%);
   --chrome-h:linear-gradient(180deg,#4A4C50 0%,#1E2024 55%,#0E0F11 100%);
@@ -834,3 +834,6 @@ h1,h2,h3,p{margin:0}
   .prot__card h3{font-size:16px}
   .prot__card p{font-size:12px}
 }
+
+/* ===== защита медиа от сохранения (сдерживающая мера) ===== */
+img,canvas,svg image,.work,.card img{-webkit-user-drag:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
