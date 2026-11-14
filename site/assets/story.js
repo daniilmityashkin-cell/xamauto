@@ -25,7 +25,9 @@ const KEYS = [
 ];
 const N = KEYS.length - 1;
 // множитель дистанции камеры для вертикального экрана (по главам)
-const MOB = [1.85, 1.9, 1.75, 1.6, 1.65, 1.85];
+const MOB = [1.75, 1.9, 1.75, 1.6, 1.65, 1.75];
+// сдвиг кадра вверх на вертикальном экране (доля высоты): машина стоит по центру свободной зоны над карточкой
+const MOBY = [.09, .18, .16, .17, .17, .09];
 const posCurve = new THREE.CatmullRomCurve3(KEYS.map(k => new THREE.Vector3(...k.pos)), false, 'centripetal');
 const lookCurve = new THREE.CatmullRomCurve3(KEYS.map(k => new THREE.Vector3(...k.look)), false, 'centripetal');
 
@@ -73,7 +75,7 @@ function frame(now) {
   // сдвигаем кадр, чтобы машина оставалась в свободной от текста половине экрана
   shift += ((a.side + (b.side - a.side) * f) - shift) * (reduced ? 1 : .1);
   const W = stage.W, H = stage.H;
-  if (W / H < .9) stage.camera.setViewOffset(W, H, 0, H * .2, W, H);
+  if (W / H < .9) stage.camera.setViewOffset(W, H, 0, H * (MOBY[i] + (MOBY[i + 1] - MOBY[i]) * f), W, H);
   else stage.camera.setViewOffset(W, H, -shift * W * .17, 0, W, H);
   stage.render(now, dt);
 }
