@@ -11,8 +11,8 @@ const rub = n => n.toLocaleString('ru-RU').replace(/ /g, ' ');
 const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
 
 /* ---------- Цены (из прайса на сайте, «от») ---------- */
-const PRICES = { front: 4000, rear: 5000, lights: 5000, removal: 1000, windshield: null };
-const ZONE_NAME = { front: 'Передняя полусфера', rear: 'Задняя полусфера', windshield: 'Лобовое', lights: 'Плёнка на фары', removal: 'Снятие старой плёнки' };
+const PRICES = { front: 4500, rear: 5000, removal: 1000, windshield: 3000 };
+const ZONE_NAME = { front: 'Передняя полусфера', rear: 'Задняя полусфера', windshield: 'Лобовое', removal: 'Снятие старой плёнки' };
 const protectionPrices = window.XamProtectionPrices;
 Object.entries(protectionPrices.zones).forEach(([id, z]) => { PRICES['risk_' + id] = z.price; ZONE_NAME['risk_' + id] = z.name; });
 const TG_USER = 'Arturr_01';
@@ -41,7 +41,11 @@ const activePanel = () => $(`[data-calc-panel="${calcMode}"]`, calc);
 const handlesCount = () => protectionPrices.handlesCount($('#calc-handles', calc).value);
 const zoneInput = z => $(`input[name="zone"][value="${z}"]`, calc);
 
-function setZone(z, on) { const i = zoneInput(z); if (i) i.checked = on; }
+function setZone(z, on) {
+  zoneInput(z).checked = on;
+  if (on && z === 'front') zoneInput('windshield').checked = false;
+  if (on && z === 'windshield') zoneInput('front').checked = false;
+}
 // короткая вспышка зоны на схеме при нажатии
 function pulseZone(id) {
   if (reduced) return;
@@ -55,7 +59,7 @@ document.addEventListener('xam-tint-to-calc', e => {
   const d = e.detail || {};
   const tintMode = $('input[name="calc-mode"][value="tint"]', calc);
   tintMode.checked = true; tintMode.dispatchEvent(new Event('change', { bubbles: true }));
-  setZone('front', d.front < 90); setZone('rear', d.rear < 90); setZone('windshield', d.windshield < 90);
+  setZone('windshield', d.windshield < 90); setZone('front', d.front < 90); setZone('rear', d.rear < 90);
   if (!$$('input[name="zone"]:checked', activePanel()).length) { setZone('front', true); setZone('rear', true); }
   renderCalc();
 });
@@ -63,12 +67,13 @@ document.addEventListener('xam-tint-to-calc', e => {
 // При выборе всех зон защиты автоматически действует акционная цена комплекта.
 function calcState() {
   const zones = $$('input[name="zone"]:checked', activePanel()).map(i => i.value);
-  const lines = []; let sum = 0, quote = false;
+  const lines = []; let sum = 0;
   zones.forEach(z => {
     const count = z === 'risk_handles' ? handlesCount() : 1;
-    const p = PRICES[z] === null ? null : PRICES[z] * count;
-    if (p) sum += p; else quote = true;
-    lines.push({ zone: z, name: ZONE_NAME[z] + (z === 'risk_handles' ? ` · ${count} шт.` : ''), price: p ? 'от ' + rub(p) + ' ₽' : 'по запросу' });
+    const p = PRICES[z] * count;
+    sum += p;
+    const name = z === 'front' ? 'Передняя полусфера (боковые и лобовое)' : ZONE_NAME[z];
+    lines.push({ zone: z, name: name + (z === 'risk_handles' ? ` · ${count} шт.` : ''), price: 'от ' + rub(p) + ' ₽' });
   });
   const promotion = calcMode === 'protection' &&
     Object.keys(protectionPrices.zones).every(id => zones.includes('risk_' + id));
@@ -84,7 +89,7 @@ function calcState() {
   else if (calcMode === 'protection') pack = 'ЗАЩИТА ЗОН РИСКА';
   else if (full) pack = 'ПОЛНЫЙ КРУГ' + (zones.length > 2 ? ' + ДОП. ЗОНЫ' : '');
   else pack = zones.map(z => ZONE_NAME[z].toUpperCase()).join(' + ');
-  return { zones, lines, sum, quote, pack, promotion, mode: calcMode };
+  return { zones, lines, sum, pack, promotion, mode: calcMode };
 }
 
 function calcMessage(s) {
@@ -92,7 +97,7 @@ function calcMessage(s) {
   s.lines.forEach(l => out.push(`- ${l.name}: ${l.price}`));
   if (s.sum) out.push(s.promotion
     ? `Итого по акции «Все зоны риска»: ${rub(s.sum)} ₽`
-    : `Итого: от ${rub(s.sum)} ₽${s.quote ? ' (+ лобовое по запросу)' : ''}`);
+    : `Итого: от ${rub(s.sum)} ₽`);
   out.push(s.promotion
     ? 'Хочу записаться на акцию. Когда есть время?'
     : 'Класс авто и доплату обсудим лично. Хочу записаться, когда есть время?');
@@ -105,16 +110,16 @@ function renderCalc() {
   const selectAll = $('#calc-select-all');
   selectAll.checked = s.promotion && handlesCount() === 4;
   selectAll.indeterminate = calcMode === 'protection' && !selectAll.checked && s.zones.length > 0;
-  $$('.topview [data-zone]', calc).forEach(g => g.classList.toggle('is-on', s.zones.includes(g.dataset.zone)));
+  $$('.topview [data-zone]', calc).forEach(g => g.classList.toggle('is-on', s.zones.includes(g.dataset.zone) ||
+    (g.dataset.zone === 'windshield' && s.zones.includes('front'))));
   $('#calc-pack').textContent = s.pack;
   $('#calc-note').textContent = s.promotion
     ? 'Акция «Все зоны риска»: все 10 зон за 40 000 ₽. Акционная цена уже применена к расчёту.'
     : calcMode === 'protection'
     ? 'Расчёт по отдельным зонам. Под ручками — от 1 000 ₽ за штуку. Выбери все 10 зон — автоматически применим акцию: 40 000 ₽ за комплект.'
     : 'Доплату за класс автомобиля мастер обсудит лично: в чате или по звонку. Обычная и атермальная плёнка стоят одинаково.';
-  $('#calc-sum').textContent = s.sum ? rub(s.sum) : (s.quote ? 'по запросу' : '0');
+  $('#calc-sum').textContent = rub(s.sum);
   $('.total__from', calc).hidden = s.promotion;
-  $('.total__sum', calc).classList.toggle('is-text', !s.sum && s.quote);
   $('#calc-lines').replaceChildren(...s.lines.map(l => {
     const li = document.createElement('li'); li.dataset.zone = l.zone;
     const a = document.createElement('span'); a.textContent = l.name;
@@ -150,13 +155,17 @@ if (calc) {
       $$('[data-calc-panel]', calc).forEach(panel => { panel.hidden = panel.dataset.calcPanel !== calcMode; });
       calcHighlight(null);
     }
-    renderCalc(); if (e.target.name === 'zone') pulseZone(e.target.value); });
+    if (e.target.name === 'zone') setZone(e.target.value, e.target.checked);
+    renderCalc();
+    if (e.target.name === 'zone') pulseZone(e.target.value);
+  });
   calc.addEventListener('pointerover', e => calcHighlight(zoneOf(e.target)));
   calc.addEventListener('pointerleave', () => calcHighlight(null));
   calc.addEventListener('focusin', e => calcHighlight(zoneOf(e.target)));
   calc.addEventListener('submit', e => e.preventDefault());
   $$('.topview [data-zone]', calc).forEach(g => g.addEventListener('click', () => {
-    const i = zoneInput(g.dataset.zone); i.checked = !i.checked; renderCalc(); pulseZone(g.dataset.zone);
+    const zone = g.dataset.zone;
+    setZone(zone, !zoneInput(zone).checked); renderCalc(); pulseZone(zone);
   }));
   $('#calc-copy').addEventListener('click', async e => {
     const button = e.currentTarget;
@@ -164,8 +173,7 @@ if (calc) {
     catch (_) { flash(button, 'Не удалось'); }
   });
   $('#calc-book').addEventListener('click', () => {
-    const z = calcState().zones;
-    selectService(calcMode === 'protection' ? 'Защита зон риска' : z.length && z.every(x => x === 'lights') ? 'Фары' : 'Тонировка');
+    selectService(calcMode === 'protection' ? 'Защита зон риска' : 'Тонировка');
   });
   renderCalc();
 }
