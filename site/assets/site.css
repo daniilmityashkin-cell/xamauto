@@ -638,7 +638,7 @@ h1,h2,h3,p{margin:0}
 .step{display:flex;flex-direction:column}
 .step__n{margin-bottom:28px}
 .step h3{min-height:2.4em;display:flex;align-items:flex-end}
-.contacts div:nth-child(3){grid-column:1/-1}
+.contacts__location{grid-column:1/-1}
 .contacts address,.contacts p{margin:0}
 .calc__grid{grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);align-items:stretch}
 .calc__zones{grid-template-columns:minmax(220px,.9fr) minmax(0,1fr)}
