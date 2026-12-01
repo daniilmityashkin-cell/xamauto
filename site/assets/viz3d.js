@@ -1,7 +1,7 @@
 /* Примерка тонировки на 3D-модели: три ползунка, сравнение «до / после»,
    ракурсы, готовые варианты. Состояние плёнки хранится в сцене и не сбрасывается
    при смене ракурса. Подсветка стекла совпадает с его геометрией. */
-import { CarStage, THREE, CameraRig, clamp } from './car-scene.js';
+import { CarStage, THREE, CameraRig, clamp } from './car-scene.js?v=32621018';
 
 const root = document.getElementById('viz');
 if (!root) throw new Error('no viz');
@@ -20,14 +20,13 @@ const VIEWS = {
   top:   { pos: V(.6, 10.8, 3.0), look: V(0, .3, .05) }
 };
 const ZONES = ['windshield', 'front', 'rear'];
-const LABEL = { windshield: 'ЛОБОВОЕ', front: 'ПЕРЕДНИЕ', rear: 'ЗАДНИЕ' };
+const LABEL = { windshield: 'ЛОБОВОЕ', front: 'ПЕРЕДНЯЯ', rear: 'ЗАДНИЕ' };
 const PRESETS = { light: { windshield: 85, front: 80, rear: 80 }, classic: { windshield: 90, front: 35, rear: 35 }, dark: { windshield: 90, front: 15, rear: 5 } };
 
 const inputs = Object.fromEntries(ZONES.map(z => [z, $('#vz-' + z)]));
 const outs = Object.fromEntries(ZONES.map(z => [z, $('#vz-' + z + '-out')]));
 const specs = Object.fromEntries(ZONES.map(z => [z, $('#vz-' + z + '-spec')]));
 const verdict = $('#viz-verdict');
-const cmpBox = $('.cmp'), cmpRange = $('.cmp__range'), cmpLine = $('.cmp__line'), cmpBtn = $('#viz-compare');
 
 // ---- состояние из ссылки: ?ws=90&front=35&rear=5 ----
 const q = new URLSearchParams(location.search);
@@ -60,7 +59,7 @@ const rig = new CameraRig(stage.camera);
 let ready = false, visible = false, raf = 0, last = 0, view = 'three';
 // на узком кадре отодвигаем камеру, чтобы машина целиком помещалась
 const framed = name => {
-  const v = VIEWS[name], k = clamp(1.55 / Math.max(.5, stage.W / stage.H || 1.6), 1, 2.1);
+  const v = VIEWS[name], k = stage.W >= 1000 ? clamp(1.55 / Math.max(.5, stage.W / stage.H || 1.6), 1, 2.1) * 1.32 : clamp(1.55 / Math.max(.5, stage.W / stage.H || 1), 1.15, 1.9);
   return { look: v.look, pos: v.look.clone().add(v.pos.clone().sub(v.look).multiplyScalar(k)) };
 };
 
@@ -71,7 +70,7 @@ ZONES.forEach(zone => {
 });
 
 function push(immediate) { ZONES.forEach(z => stage.setTint(z, +inputs[z].value / 100, immediate)); }
-stage.load('/assets/models/camry.glb').then(() => {
+stage.load('/assets/models/camry.glb?v=912f7799').then(() => {
   const parts = { windshield: ['glass_windshield'], front: ['glass_front_R'], rear: ['glass_rear_R'] };
   pins.forEach(p => { p.info = stage.zoneInfo(parts[p.zone]); });
   push(true); ready = true; stageEl.classList.add('is-ready'); stage.resize(); const f0 = framed('three'); rig.set(f0.pos, f0.look); paintUI(); kick();
@@ -97,17 +96,10 @@ $$('[data-preset]').forEach(b => b.addEventListener('click', () => {
   const p = PRESETS[b.dataset.preset]; ZONES.forEach(z => { inputs[z].value = p[z]; stage.setTint(z, p[z] / 100); });
   paintUI(); kick();
 }));
-function setCompare(on) {
-  cmpBox.hidden = !on; cmpBtn.setAttribute('aria-pressed', String(on));
-  stage.setSplit(on ? +cmpRange.value / 100 : -1); cmpLine.style.left = cmpRange.value + '%'; kick();
-}
-cmpBtn.addEventListener('click', () => setCompare(cmpBox.hidden));
-cmpRange.addEventListener('input', () => { stage.setSplit(+cmpRange.value / 100); cmpLine.style.left = cmpRange.value + '%'; kick(); });
-
 $('#viz-to-calc').addEventListener('click', () => document.dispatchEvent(new CustomEvent('xam-tint-to-calc', { detail: values() })));
 $('#viz-share').addEventListener('click', async e => {
   const v = values(), url = `${location.origin}${location.pathname}?ws=${v.windshield}&front=${v.front}&rear=${v.rear}#tint`;
-  const text = `Примерил тонировку: передние ${v.front}%, задние ${v.rear}%. Посмотри на 3D-модели:`;
+  const text = `Примерил тонировку: передняя полусфера ${v.front}%, задняя ${v.rear}%. Посмотри на 3D-модели:`;
   const btn = e.currentTarget;
   try {
     if (navigator.share) { await navigator.share({ title: 'Примерка тонировки - ХАМ AUTO', text, url }); return; }
@@ -126,6 +118,8 @@ function frame(now) {
     const f = framed('three'), a = Math.sin(now / 6000) * .07, o = f.pos.clone().sub(f.look).applyAxisAngle(V(0, 1, 0), a);
     rig.pos.copy(f.look).add(o); rig._apply();
   }
+  // на широком экране сдвигаем машину влево, чтобы её не закрывала панель
+  if (stage.W / stage.H > 1.2 && stage.W >= 1000) stage.camera.setViewOffset(stage.W, stage.H, stage.W * .12, 0, stage.W, stage.H); else stage.camera.clearViewOffset();
   stage.render(now, dt);
   pins.forEach(p => {
     const pt = stage.project(p.info.anchor, tmp), f = stage.facing(p.info.anchor, p.info.normal);

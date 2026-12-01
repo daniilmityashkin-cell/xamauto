@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://xamauto.pages.dev/sitemap.xml
+Sitemap: https://xamauto.ru/sitemap.xml

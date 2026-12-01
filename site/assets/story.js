@@ -2,7 +2,7 @@
    (мягкий разгон и торможение, горизонт не наклоняется), стёкла тонируются прямо
    на модели, зона главы мягко подсвечивается. Положение камеры - функция только
    прогресса прокрутки, поэтому вперёд и назад всё выглядит одинаково. */
-import { CarStage, THREE, Damper, clamp } from './car-scene.js';
+import { CarStage, THREE, Damper, clamp } from './car-scene.js?v=32621018';
 
 const section = document.getElementById('story');
 const canvas = section && section.querySelector('.story__canvas');
@@ -24,6 +24,10 @@ const KEYS = [
   { pos: [-6.8, 1.55, 6.0], look: [0, .6, .1], side: -1, focus: null,        vlt: { front: .7, rear: .06, windshield: .78 } }
 ];
 const N = KEYS.length - 1;
+// множитель дистанции камеры для вертикального экрана (по главам)
+const MOB = [1.75, 1.9, 1.75, 1.6, 1.65, 1.75];
+// сдвиг кадра вверх на вертикальном экране (доля высоты): машина стоит по центру свободной зоны над карточкой
+const MOBY = [.09, .18, .16, .17, .17, .09];
 const posCurve = new THREE.CatmullRomCurve3(KEYS.map(k => new THREE.Vector3(...k.pos)), false, 'centripetal');
 const lookCurve = new THREE.CatmullRomCurve3(KEYS.map(k => new THREE.Vector3(...k.look)), false, 'centripetal');
 
@@ -33,7 +37,7 @@ let target = 0, shift = 1, running = false, raf = 0, last = 0, ready = false;
 const camPos = new THREE.Vector3(), camLook = new THREE.Vector3();
 const ease = t => t * t * t * (t * (t * 6 - 15) + 10);     // smootherstep: очень мягкие входы и выходы
 
-stage.load('/assets/models/camry.glb').then(() => {
+stage.load('/assets/models/camry.glb?v=912f7799').then(() => {
   ready = true; section.classList.add('is-ready');
   readScroll(); progress.snap(target); start();
 }).catch(err => { console.error(err); section.classList.add('is-failed'); });
@@ -46,6 +50,7 @@ function readScroll() {
   chapters.forEach((c, k) => c.classList.toggle('is-active', k === i));
   if (hudN) hudN.textContent = String(i).padStart(2, '0');
   if (hudBar) hudBar.style.transform = `scaleX(${p})`;
+  section.classList.toggle('is-pinned', r.top <= 1 && r.bottom >= innerHeight - 1);
 }
 addEventListener('scroll', readScroll, { passive: true });
 
@@ -56,6 +61,10 @@ function frame(now) {
   const i = Math.min(N - 1, Math.max(0, Math.floor(p))), f = ease(clamp(p - i, 0, 1)), t = (i + f) / N;
   posCurve.getPoint(t, camPos); lookCurve.getPoint(t, camLook);
   if (!reduced) { camPos.y += Math.sin(now / 2300) * .012; camPos.x += Math.sin(now / 3100) * .01; }   // еле заметное «дыхание» оператора
+  if (stage.W / stage.H < .9) {                         // вертикальный экран: отодвигаем камеру, чтобы машина целиком помещалась над карточкой
+    const ka = MOB[i], kb = MOB[i + 1], m = ka + (kb - ka) * f;
+    camPos.sub(camLook).multiplyScalar(m).add(camLook);
+  }
   stage.camera.position.copy(camPos); stage.camera.up.set(0, 1, 0); stage.camera.lookAt(camLook);
 
   const a = KEYS[i], b = KEYS[i + 1];
@@ -66,7 +75,7 @@ function frame(now) {
   // сдвигаем кадр, чтобы машина оставалась в свободной от текста половине экрана
   shift += ((a.side + (b.side - a.side) * f) - shift) * (reduced ? 1 : .1);
   const W = stage.W, H = stage.H;
-  if (W / H < .9) stage.camera.setViewOffset(W, H, 0, H * .17, W, H);
+  if (W / H < .9) stage.camera.setViewOffset(W, H, 0, H * (MOBY[i] + (MOBY[i + 1] - MOBY[i]) * f), W, H);
   else stage.camera.setViewOffset(W, H, -shift * W * .17, 0, W, H);
   stage.render(now, dt);
 }

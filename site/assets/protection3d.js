@@ -2,7 +2,7 @@
    Точки на машине → камера плавно подлетает к детали, зона подсвечивается по её
    настоящей геометрии (отдельные поверхности модели, без координатных боксов),
    рядом карточка с объяснением. Предыдущая подсветка гаснет, новая проявляется. */
-import { CarStage, THREE, CameraRig } from './car-scene.js';
+import { CarStage, THREE, CameraRig } from './car-scene.js?v=32621018';
 
 const root = document.getElementById('prot');
 if (!root) throw new Error('no protection block');
@@ -58,7 +58,7 @@ const homePos = a => HOME.pos.clone().sub(HOME.look).applyAxisAngle(Y, a).add(HO
 const dots = [];
 const v = new THREE.Vector3();
 
-stage.load('/assets/models/camry.glb').then(() => {
+stage.load('/assets/models/camry.glb?v=912f7799').then(() => {
   ZONES.forEach((z, i) => {
     z.info = stage.zoneInfo(z.id);
     const b = document.createElement('button');
@@ -77,7 +77,7 @@ stage.load('/assets/models/camry.glb').then(() => {
 function viewFor(z) {
   const i = z.info, d = new THREE.Vector3(...z.dir).normalize();
   const look = i.center.clone(); look.y -= .02;
-  const dist = z.dist * (stage.W / stage.H < .9 ? 1.25 : 1);
+  const dist = z.dist * (stage.W / stage.H < .9 ? 1.45 : 1);
   return { pos: look.clone().addScaledVector(d, dist), look };
 }
 
@@ -89,12 +89,15 @@ function select(id, fromList) {
   const i = ZONES.indexOf(z);
   root.querySelector('#prot-num').textContent = `${String(i + 1).padStart(2, '0')} / ${String(ZONES.length).padStart(2, '0')}`;
   root.querySelector('#prot-title').textContent = z.name;
+  const price = window.XamProtectionPrices.zones[z.id].price;
+  root.querySelector('#prot-price').textContent = `от ${price.toLocaleString('ru-RU')} ₽${z.id === 'handles' ? ' за одну ручку' : ''}`;
   root.querySelector('#prot-desc').textContent = z.desc;
   root.querySelector('#prot-detail').textContent = z.detail;
   card.hidden = false; resetBtn.hidden = false; stage3.classList.add('is-zoomed');
   dots.forEach(d => d.setAttribute('aria-expanded', String(d.dataset.zone === id)));
   root.querySelectorAll('.prot__list button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.zone === id)));
   if (fromList) card.focus({ preventScroll: true });
+  if (stage.W / stage.H < .9) stage3.scrollIntoView({ block: 'center', behavior: reduced ? 'auto' : 'smooth' });
   kick();
 }
 function reset(focus) {
@@ -124,6 +127,9 @@ function frame(now) {
     if (!hovering) homeAngle += dt * .16;
     rig.pos.copy(homePos(homeAngle)); rig._apply();
   }
+  // вертикальный экран: деталь поднимаем в верхнюю часть кадра, снизу - карточка с описанием
+  if (stage.W / stage.H < .9 && active) stage.camera.setViewOffset(stage.W, stage.H, 0, stage.H * .2, stage.W, stage.H);
+  else stage.camera.clearViewOffset();
   stage.render(now, dt);
   // метки: проекция якорей на зоны; прячем те, что смотрят от камеры
   ZONES.forEach((z, i) => {

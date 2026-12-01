@@ -6,9 +6,9 @@
    - плёнка = физическая модель: затемнение того, что видно сквозь стекло, при полных
      отражениях (кастомный блендинг ONE / ONE_MINUS_SRC_ALPHA);
    - подсветка зон - слой поверх той же геометрии с мягким появлением и затуханием. */
-import * as THREE from './vendor/three/three.module.min.js';
-import { GLTFLoader } from './vendor/three/GLTFLoader.js';
-import { MeshoptDecoder } from './vendor/three/meshopt_decoder.module.js';
+import * as THREE from './vendor/three/three.module.min.js?v=512c8b83';
+import { GLTFLoader } from './vendor/three/GLTFLoader.js?v=f925eacd';
+import { MeshoptDecoder } from './vendor/three/meshopt_decoder.module.js?v=56d88825';
 
 export { THREE };
 
@@ -29,7 +29,7 @@ export const ZONE_NODES = {
   loading: ['zone_loading']
 };
 export const TINT_ZONES = ['windshield', 'front', 'rear'];
-const INTERIOR_GLOW = .04, INTERIOR_LIFT = 2.1;
+const INTERIOR_LIFT = 3.6, INTERIOR_AO = 1, INTERIOR_FILL = 1.7, INTERIOR_KEY = 2.6;
 
 export const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
 
@@ -135,7 +135,8 @@ export class CarStage {
   constructor(canvas, { mobile = false, reduced = false, fov = 30, exposure = 1 } = {}) {
     this.canvas = canvas; this.mobile = mobile; this.reduced = reduced;
     const r = this.renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance' });
-    this.pr = Math.min(devicePixelRatio || 1, mobile ? 1.5 : 1.75);
+    this.pr = Math.min(devicePixelRatio || 1, mobile ? 2 : 1.75);
+    this.prMin = mobile ? 1.25 : .75;
     r.setPixelRatio(this.pr);
     r.toneMapping = THREE.ACESFilmicToneMapping; r.toneMappingExposure = exposure;
     r.shadowMap.enabled = !mobile; r.shadowMap.type = THREE.PCFSoftShadowMap;
@@ -203,11 +204,25 @@ export class CarStage {
       const n = o.name, mats = Array.isArray(o.material) ? o.material : [o.material];
       mats.forEach(m => { for (const k of ['map', 'normalMap', 'roughnessMap', 'metalnessMap', 'aoMap', 'emissiveMap']) if (m[k]) m[k].anisotropy = maxAniso; if (m.envMapIntensity !== undefined) m.envMapIntensity = .95; });
       if (n.startsWith('zone_')) { o.visible = false; return; }                  // только геометрия для подсветки
-      if (n === 'interior') {                                                    // салон: запечённая в модель тень слишком тёмная, поэтому убираем её и слегка подсвечиваем,
-        const m = (Array.isArray(o.material) ? o.material[0] : o.material).clone();   // чтобы салон читался сквозь светлую плёнку
-        m.aoMap = null; m.color = new THREE.Color(INTERIOR_LIFT, INTERIOR_LIFT, INTERIOR_LIFT);
-        m.emissive = new THREE.Color(INTERIOR_GLOW, INTERIOR_GLOW, INTERIOR_GLOW * 1.02); m.roughness = Math.max(m.roughness, .7);
-        m.envMapIntensity = 1.2; o.material = m; o.castShadow = false; o.receiveShadow = false; o.renderOrder = 2; return;
+      if (n === 'interior') {                                                    // салон: своё мягкое освещение «изнутри» по нормалям + запечённые тени и текстура кожи -
+        const m = (Array.isArray(o.material) ? o.material[0] : o.material).clone();   // сиденья, торпедо и обшивка читаются объёмными, а не силуэтом
+        m.color = new THREE.Color(INTERIOR_LIFT, INTERIOR_LIFT, INTERIOR_LIFT); m.aoMapIntensity = INTERIOR_AO; m.envMapIntensity = 1.6;
+        m.metalness = 0; m.metalnessMap = null; m.roughness = .75;                // в исходнике салон помечен металлом - из-за этого он был чёрным
+        m.onBeforeCompile = sh => {
+          sh.fragmentShader = sh.fragmentShader.replace('#include <aomap_fragment>', `#include <aomap_fragment>
+            {
+              vec3 nW = inverseTransformDirection( normal, viewMatrix );
+              float hemi = nW.y * .5 + .5;
+              float key = clamp( dot( nW, normalize( vec3( -.25, .85, .45 ) ) ), 0., 1. );
+              float key2 = clamp( dot( nW, normalize( vec3( .6, .35, -.7 ) ) ), 0., 1. );
+              float occ = 1.0;
+              #ifdef USE_AOMAP
+                occ = ambientOcclusion;
+              #endif
+              reflectedLight.directDiffuse += diffuseColor.rgb * occ * ( ${INTERIOR_FILL.toFixed(3)} * ( .35 + .65 * hemi ) + ${INTERIOR_KEY.toFixed(3)} * key + ${(INTERIOR_KEY * .5).toFixed(3)} * key2 );
+            }`);
+        };
+        o.material = m; o.castShadow = false; o.receiveShadow = false; o.renderOrder = 2; return;
       }
       if (n === 'Paint_Color_BD') { o.material = paint; o.castShadow = o.receiveShadow = true; return; }
       const g = glassOf(n);
@@ -242,8 +257,7 @@ export class CarStage {
   _glassMaterial() {
     const m = new THREE.MeshPhysicalMaterial({
       color: 0x020203, metalness: 0, roughness: .035, transparent: true, opacity: .1, side: THREE.DoubleSide, depthWrite: false,
-      envMapIntensity: .5, clearcoat: .25, clearcoatRoughness: .02, specularIntensity: .75,
-      blending: THREE.CustomBlending, blendSrc: THREE.OneFactor, blendDst: THREE.OneMinusSrcAlphaFactor, blendEquation: THREE.AddEquation
+      envMapIntensity: .8, clearcoat: .25, clearcoatRoughness: .02, specularIntensity: .75,
     });
     m.forceSinglePass = true;       // двусторонняя сетка рисуется за один проход: без двойного затемнения и мерцания
     const split = this.split, resX = this.resX, base = this.baseAlpha;
@@ -260,7 +274,7 @@ export class CarStage {
     this.tintTarget[zone] = clamp(v, .03, .97);
     if (immediate) { this.tint[zone] = this.tintTarget[zone]; this.tintDamp[zone].snap(this.tint[zone]); this._applyTint(zone); }
   }
-  _applyTint(zone) { if (this.glass) this.glass[zone].opacity = clamp(1 - this.tint[zone], .06, .97); }
+  _applyTint(zone) { if (this.glass) this.glass[zone].opacity = clamp(1 - Math.pow(this.tint[zone], 1.5), .05, .98); }   // чем светлее плёнка, тем точнее заметна разница
   setSplit(frac) { this.split.value = frac; }
   setHighlight(zone) { for (const [z, h] of Object.entries(this.hl)) h.target = z === zone ? 1 : 0; }
 
@@ -290,8 +304,8 @@ export class CarStage {
     }
     this.renderer.render(this.scene, this.camera);
     // адаптивное качество: если кадр дольше ~45 мс, понижаем разрешение
-    if (dt > .045 && dt < 1) this.slow++; else this.slow = Math.max(0, this.slow - 1);
-    if (this.slow > 24 && this.pr > .75) { this.pr *= .85; this.slow = 0; this.resize(); }
+    if (dt > .055 && dt < 1) this.slow++; else this.slow = Math.max(0, this.slow - 1);
+    if (this.slow > 40 && this.pr > this.prMin) { this.pr = Math.max(this.prMin, this.pr * .88); this.slow = 0; this.resize(); }
   }
 
   /* Геометрия зоны в мировых координатах: центр, нормаль наружу, точка для метки, размер. */
